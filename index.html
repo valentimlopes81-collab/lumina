@@ -29,11 +29,24 @@ html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;cursor:none}
 
 /* ══ CUSTOM CURSOR ══ */
-#cur,#ring{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);border-radius:50%}
-#cur{width:6px;height:6px;background:var(--clay);transition:transform .08s}
-#ring{width:32px;height:32px;border:1px solid var(--clay);transition:left .1s ease,top .1s ease,width .3s,height .3s,border-color .3s,opacity .3s;opacity:.7}
-body.hovering #ring{width:56px;height:56px;border-color:var(--clay2);opacity:.4}
-body.clicking #cur{transform:translate(-50%,-50%) scale(2.5)}
+#cur, #ring {
+  position: fixed; pointer-events: none; z-index: 9999; 
+  transform: translate(-50%, -50%); border-radius: 50%;
+  mix-blend-mode: difference; /* O segredo do efeito premium */
+}
+#cur {
+  width: 6px; height: 6px; 
+  background: var(--white); /* Passa a branco para a diferença funcionar */
+  transition: transform .1s ease-out;
+}
+#ring {
+  width: 32px; height: 32px; 
+  border: 1px solid var(--white); /* Passa a branco */
+  transition: left .1s ease-out, top .1s ease-out, width .3s, height .3s, border-color .3s, opacity .3s; 
+  opacity: 1; /* Aumentar a opacidade para o blend mode se notar bem */
+}
+body.hovering #ring { width: 56px; height: 56px; opacity: 0.5; }
+body.clicking #cur { transform: translate(-50%, -50%) scale(2.5); }
 
 /* ══ LOADING SCREEN ══ */
 #loader{position:fixed;inset:0;z-index:2000;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s ease}
@@ -988,6 +1001,34 @@ footer{background:#0E0C0A;padding:4.5rem 3.5rem 2rem;border-top:1px solid rgba(2
 </div>
 
 <script>
+  // ── MARQUEE DINÂMICO ──
+const marqueeTrack = document.querySelector('.marquee-track');
+let scrollTimeout;
+
+if(marqueeTrack) {
+  window.addEventListener('scroll', () => {
+    // Acelera a animação durante o scroll
+    marqueeTrack.style.animationDuration = '10s'; 
+    
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(() => {
+      // Volta à velocidade normal quando pára de fazer scroll
+      marqueeTrack.style.animationDuration = '28s'; 
+    }, 150);
+  });
+}
+  // ── BOTÕES MAGNÉTICOS ──
+document.querySelectorAll('.nav-cta, .btn-clay, .btn-dark').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.35;
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.35;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0px, 0px)';
+  });
+});
 // ── LOADER ──
 window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('gone'),2000)});
 
