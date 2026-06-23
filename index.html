@@ -45,8 +45,24 @@ body.clicking #cur{transform:translate(-50%,-50%) scale(2.5)}
 @keyframes loadFill{from{width:0}to{width:100%}}
 
 /* ══ NAV ══ */
-nav{position:fixed;top:0;left:0;right:0;z-index:300;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 3.5rem;transition:background .4s,box-shadow .4s}
-nav.scrolled{background:rgba(245,241,236,.94);backdrop-filter:blur(20px);box-shadow:0 1px 0 var(--border)}
+nav {
+  position: fixed;
+  left: 0; 
+  right: 0; 
+  z-index: 300;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.5rem;
+  transition: top 0.3s ease, background 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  top: 0 !important;
+  background: rgba(245,241,236,.94);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 var(--border);
+}
 .nav-logo{font-family:'Cormorant',serif;font-size:1.35rem;font-weight:400;color:var(--dark);text-decoration:none;letter-spacing:.04em;transition:color .2s}
 .nav-logo span{color:var(--clay);font-style:italic}
 .nav-links{display:flex;gap:2.2rem;list-style:none;position:absolute;left:50%;transform:translateX(-50%)}
