@@ -7,852 +7,794 @@
 <meta name="description" content="Depilação a laser no Chiado. Tecnologia Diodo 808nm, consulta inicial gratuita, resultados definitivos. Agende online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --cream:#F5F1EC;
-  --warm:#EDE7DE;
-  --card:#FDFBF8;
-  --clay:#BFA07A;
-  --clay2:#A8895F;
-  --clay-light:rgba(191,160,122,.15);
-  --dark:#151210;
-  --mid:#3D3228;
-  --muted:rgba(21,18,16,.42);
-  --faint:rgba(21,18,16,.18);
-  --border:rgba(21,18,16,.08);
-  --border2:rgba(21,18,16,.16);
+  --paper:#FAF6F4;
+  --paper2:#FFFFFF;
+  --blush:#F1E1DD;
+  --blush2:#F8EEEB;
+  --ink:#241E22;
+  --ink2:#4A4045;
+  --muted:rgba(36,30,34,.56);
+  --faint:rgba(36,30,34,.32);
+  --line:rgba(36,30,34,.10);
+  --line2:rgba(36,30,34,.18);
+  --rose:#B26576;
+  --rose-deep:#8A4A5B;
+  --rose-soft:rgba(178,101,118,.12);
+  --plum:#2A1E23;
   --white:#FFFFFF;
+  --r:20px;
+  --r-sm:12px;
+  --shadow:0 24px 60px -30px rgba(42,30,35,.45);
+  --shadow-sm:0 10px 30px -18px rgba(42,30,35,.5);
+  --wrap:1240px;
 }
 html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;cursor:none}
-
-/* ══ CUSTOM CURSOR ══ */
-#cur, #ring {
-  position: fixed; pointer-events: none; z-index: 9999; 
-  transform: translate(-50%, -50%); border-radius: 50%;
-  mix-blend-mode: difference; /* O segredo do efeito premium */
-}
-#cur {
-  width: 6px; height: 6px; 
-  background: var(--white); /* Passa a branco para a diferença funcionar */
-  transition: transform .1s ease-out;
-}
-#ring {
-  width: 32px; height: 32px; 
-  border: 1px solid var(--white); /* Passa a branco */
-  transition: left .1s ease-out, top .1s ease-out, width .3s, height .3s, border-color .3s, opacity .3s; 
-  opacity: 1; /* Aumentar a opacidade para o blend mode se notar bem */
-}
-body.hovering #ring { width: 56px; height: 56px; opacity: 0.5; }
-body.clicking #cur { transform: translate(-50%, -50%) scale(2.5); }
-
-/* ══ LOADING SCREEN ══ */
-#loader{position:fixed;inset:0;z-index:2000;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s ease}
-#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
-.loader-logo{font-family:'Cormorant',serif;font-size:2.4rem;font-weight:300;color:var(--white);letter-spacing:.08em;margin-bottom:2rem;opacity:0;animation:fadeInUp .8s .2s forwards}
-.loader-bar{width:180px;height:1px;background:rgba(255,255,255,.12);overflow:hidden}
-.loader-fill{height:100%;background:var(--clay);animation:loadFill 1.8s ease forwards}
-@keyframes fadeInUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes loadFill{from{width:0}to{width:100%}}
-
-/* ══ NAV ══ */
-nav {
-  position: fixed;
-  left: 0; 
-  right: 0; 
-  z-index: 300;
-  height: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 3.5rem;
-  transition: top 0.3s ease, background 0.4s, box-shadow 0.4s;
-}
-nav.scrolled {
-  top: 0 !important;
-  background: rgba(245,241,236,.94);
-  backdrop-filter: blur(20px);
-  box-shadow: 0 1px 0 var(--border);
-}
-/* Cores do Menu no Topo (Fundo Escuro da Foto) */
-.nav-logo {font-family:'Cormorant',serif;font-size:1.35rem;font-weight:400;color:var(--white);text-decoration:none;letter-spacing:.04em;transition:color .3s}
-.nav-logo span {color:var(--clay);font-style:italic}
-
-.nav-links {display:flex;gap:2.2rem;list-style:none;position:absolute;left:50%;transform:translateX(-50%)}
-/* white-space: nowrap resolve o problema do "O MÉTODO" partir em dois */
-.nav-links a {font-size:.68rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.8);text-decoration:none;transition:color .3s;position:relative;padding-bottom:2px;white-space:nowrap}
-.nav-links a::after {content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--clay);transition:width .3s}
-.nav-links a:hover {color:var(--white)}
-.nav-links a:hover::after {width:100%}
-
-.nav-right {display:flex;align-items:center;gap:1rem}
-.nav-tel {font-size:.7rem;font-weight:300;color:rgba(255,255,255,.8);text-decoration:none;letter-spacing:.05em;transition:color .3s}
-.nav-tel:hover {color:var(--white)}
-
-/* Botão Branco no topo */
-.nav-cta {font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--dark);background:var(--white);border:none;padding:.65rem 1.5rem;cursor:none;transition:all .3s;text-decoration:none}
-.nav-cta:hover {background:var(--clay);color:var(--white)}
-
-
-/* ══ MUDANÇA DE COR AO FAZER SCROLL ══ */
-nav.scrolled .nav-logo {color:var(--dark)}
-nav.scrolled .nav-links a {color:var(--muted)}
-nav.scrolled .nav-links a:hover {color:var(--dark)}
-nav.scrolled .nav-tel {color:var(--muted)}
-nav.scrolled .nav-tel:hover {color:var(--dark)}
-/* O botão volta a ficar preto quando há fundo branco */
-nav.scrolled .nav-cta {background:var(--dark);color:var(--white)}
-nav.scrolled .nav-cta:hover {background:var(--clay)}
-.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:4px}
-.nav-hamburger span{display:block;width:22px;height:1px;background:var(--dark);transition:all .3s}
-
-/* ══ HERO — full screen with horizontal text marquee ══ */
-.hero{height:100vh;min-height:680px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding-top:70px}
-.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transform:scale(1.06);transition:transform 8s ease;filter:brightness(.88)}
-.hero:hover .hero-img{transform:scale(1)}
-.hero-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");opacity:.6;pointer-events:none}
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(21,18,16,.9) 0%, rgba(21,18,16,.45) 50%, rgba(21,18,16,.25) 100%);
-}
-.hero-content{position:relative;z-index:2;width:100%;padding:0 3.5rem 4.5rem;display:flex;align-items:flex-end;justify-content:space-between}
-.hero-left{max-width:560px}
-.hero-eyebrow{font-size:.65rem;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:var(--clay);margin-bottom:1.6rem;display:flex;align-items:center;gap:.8rem}
-.hero-eyebrow::before{content:'';display:block;width:26px;height:1px;background:var(--clay)}
-.hero-h1{font-family:'Cormorant',serif;font-size:clamp(3.2rem,6.5vw,6rem);font-weight:300;line-height:1.02;color:var(--white);margin-bottom:2.2rem;letter-spacing:-.01em}
-.hero-h1 em{font-style:italic;font-weight:300;color:var(--clay)}
-.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
-.btn-clay{font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--dark);background:var(--clay);text-decoration:none;padding:.9rem 2rem;border:1px solid var(--clay);transition:all .25s;cursor:none;display:inline-block}
-.btn-clay:hover{background:var(--clay2);border-color:var(--clay2)}
-.btn-outline-w{font-size:.68rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--white);text-decoration:none;padding:.9rem 2rem;border:1px solid rgba(255,255,255,.28);transition:border-color .25s;cursor:none;display:inline-block}
-.btn-outline-w:hover{border-color:rgba(255,255,255,.7)}
-.hero-right{text-align:right;color:var(--white)}
-.hero-nums{display:flex;flex-direction:column;gap:1.2rem;align-items:flex-end}
-.hnum-n{font-family:'Cormorant',serif;font-size:2.4rem;font-weight:300;color:var(--white);line-height:1}
-.hnum-l{font-size:.6rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
-.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;z-index:2;cursor:none}
-.hero-scroll-line{width:1px;height:40px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
-.hero-scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--clay);animation:scrollLine 2s ease-in-out infinite}
-@keyframes scrollLine{0%{top:-100%}100%{top:200%}}
-.hero-scroll-text{font-size:.58rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);writing-mode:vertical-rl}
-
-/* ══ MARQUEE ══ */
-.marquee-wrap{background:var(--dark);padding:.9rem 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.06)}
-.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 28s linear infinite}
-.marquee-item{font-size:.65rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);padding:0 2.5rem;white-space:nowrap;border-right:1px solid rgba(255,255,255,.08)}
-.marquee-item span{color:var(--clay);margin-right:.8rem}
-
-/* ══ TRUST STRIP ══ */
-.trust-strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--white);border-bottom:1px solid var(--border)}
-.ts-item{padding:1.8rem 2.5rem;border-right:1px solid var(--border);display:flex;align-items:flex-start;gap:1rem;transition:background .2s}
-.ts-item:hover{background:var(--cream)}
-.ts-item:last-child{border-right:none}
-.ts-icon{font-size:1.1rem;flex-shrink:0;margin-top:.1rem}
-.ts-label{font-size:.58rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
-.ts-val{font-size:.82rem;font-weight:300;color:var(--dark);line-height:1.5}
-
-/* ══ ABOUT split ══ */
-.about{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
-.about-img-wrap{position:relative;overflow:hidden}
-.about-img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .8s ease}
-.about-img-wrap:hover .about-img{transform:scale(1.04)}
-.about-img-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(21,18,16,.6),transparent);padding:2rem 2.5rem 2rem;color:var(--white)}
-.about-img-caption-year{font-size:.62rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:.3rem}
-.about-img-caption-text{font-family:'Cormorant',serif;font-size:1.1rem;font-weight:300;font-style:italic}
-.about-text{background:var(--card);padding:6rem 5rem;display:flex;flex-direction:column;justify-content:center}
-.about-body{font-size:.88rem;font-weight:300;color:var(--muted);line-height:2;margin-bottom:1rem}
-.about-divider{width:36px;height:1px;background:var(--clay);margin:2rem 0}
-.about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2.5rem}
-.pillar{border-left:2px solid var(--clay-light);padding-left:1rem}
-.pillar-title{font-size:.78rem;font-weight:500;color:var(--dark);margin-bottom:.3rem}
-.pillar-desc{font-size:.74rem;font-weight:300;color:var(--muted);line-height:1.65}
-.cert-row{display:flex;gap:.6rem;flex-wrap:wrap}
-.cert{font-size:.58rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border2);padding:.35rem .8rem}
-
-/* ══ TRATAMENTOS ══ */
-.tratamentos{padding:8rem 3.5rem;background:var(--cream)}
-.trat-header{max-width:560px;margin-bottom:5rem}
-.trat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.tcard{background:var(--card);overflow:hidden;cursor:none;position:relative;transition:transform .3s,box-shadow .3s}
-.tcard:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(21,18,16,.1)}
-.tcard-img-wrap{overflow:hidden;position:relative}
-.tcard-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .7s ease;filter:saturate(.92)}
-.tcard:hover .tcard-img{transform:scale(1.06);filter:saturate(1)}
-.tcard-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(21,18,16,.5),transparent 60%);opacity:0;transition:opacity .4s}
-.tcard:hover .tcard-overlay{opacity:1}
-.tcard-cta-hover{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);font-size:.64rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--white);background:var(--clay);padding:.6rem 1.4rem;opacity:0;transition:opacity .4s,transform .4s;white-space:nowrap}
-.tcard:hover .tcard-cta-hover{opacity:1}
-.tcard-body{padding:2rem 2rem 1.8rem}
-.tcard-num{font-family:'Cormorant',serif;font-size:.9rem;font-style:italic;color:var(--clay);margin-bottom:.6rem}
-.tcard-name{font-family:'Cormorant',serif;font-size:1.35rem;font-weight:400;color:var(--dark);margin-bottom:.6rem}
-.tcard-desc{font-size:.78rem;font-weight:300;color:var(--muted);line-height:1.8;margin-bottom:1.5rem}
-.tcard-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1.2rem;border-top:1px solid var(--border)}
-.tcard-price{font-family:'Cormorant',serif;font-size:1.15rem;color:var(--dark)}
-.tcard-dur{font-size:.62rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-
-/* ══ BEFORE/AFTER ══ */
-.before-after{padding:7rem 3.5rem;background:var(--dark);color:var(--white)}
-.ba-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4.5rem}
-.ba-title .sec-tag{color:var(--clay)}
-.ba-title .sec-tag::before{background:var(--clay)}
-.ba-title .sec-heading{color:var(--white)}
-.ba-note{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.38);line-height:1.85;border-left:1px solid rgba(191,160,122,.3);padding-left:1.5rem}
-.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.ba-card{position:relative;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
-.ba-slider{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:none}
-.ba-before,.ba-after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ba-after{clip-path:inset(0 50% 0 0);transition:clip-path .05s}
-.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--white);transform:translateX(-50%);pointer-events:none;z-index:3}
-.ba-handle::before,.ba-handle::after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:var(--white);top:50%;margin-top:-18px}
-.ba-handle::before{box-shadow:0 2px 12px rgba(0,0,0,.4)}
-.ba-handle-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;width:36px;height:36px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--dark);pointer-events:none;box-shadow:0 2px 12px rgba(0,0,0,.3)}
-.ba-labels{position:absolute;top:.8rem;left:0;right:0;display:flex;justify-content:space-between;padding:0 .8rem;z-index:5;pointer-events:none}
-.ba-label{font-size:.58rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;background:rgba(21,18,16,.55);color:var(--white);padding:.25rem .6rem;backdrop-filter:blur(4px)}
-.ba-info{padding:1.5rem}
-.ba-zone{font-size:.62rem;font-weight:400;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-bottom:.3rem}
-.ba-sessions{font-size:.78rem;font-weight:300;color:rgba(255,255,255,.45)}
-
-/* ══ HOW IT WORKS ══ */
-.how{background:var(--warm);padding:7rem 3.5rem}
-.how-inner{display:grid;grid-template-columns:1fr 2fr;gap:6rem;align-items:start}
-.how-sticky{position:sticky;top:7rem}
-.how-steps-list{display:flex;flex-direction:column;gap:0}
-.how-step{padding:2rem 0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start;transition:background .2s;cursor:default}
-.how-step:first-child{border-top:1px solid var(--border)}
-.how-step-n{font-family:'Cormorant',serif;font-size:1.2rem;font-style:italic;color:var(--clay);width:2rem;text-align:right;margin-top:.1rem}
-.how-step-title{font-size:.95rem;font-weight:400;color:var(--dark);margin-bottom:.5rem}
-.how-step-desc{font-size:.8rem;font-weight:300;color:var(--muted);line-height:1.8}
-.how-tech-box{background:var(--dark);color:var(--white);padding:2.5rem;margin-top:2rem}
-.how-tech-label{font-size:.6rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:.5rem}
-.how-tech-name{font-family:'Cormorant',serif;font-size:1.5rem;font-weight:300;color:var(--white);margin-bottom:.8rem}
-.how-tech-desc{font-size:.78rem;font-weight:300;color:rgba(255,255,255,.45);line-height:1.8;margin-bottom:1.5rem}
-.how-tech-stat{display:flex;gap:2.5rem}
-.how-tech-stat-item{text-align:center}
-.how-tech-stat-n{font-family:'Cormorant',serif;font-size:2rem;font-weight:300;color:var(--clay)}
-.how-tech-stat-l{font-size:.58rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:.2rem}
-
-/* ══ ZONAS TABELA ══ */
-.zonas{padding:7rem 3.5rem;background:var(--white)}
-.zonas-table{width:100%;margin-top:4rem;border-collapse:collapse}
-.zonas-table thead tr{border-bottom:2px solid var(--dark)}
-.zonas-table th{font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding:.8rem 1.2rem;text-align:left}
-.zonas-table th:last-child{text-align:right}
-.zonas-table tbody tr{border-bottom:1px solid var(--border);transition:background .2s;cursor:none}
-.zonas-table tbody tr:hover{background:var(--cream)}
-.zonas-table td{padding:1.2rem 1.2rem;font-size:.86rem;font-weight:300;color:var(--dark);vertical-align:middle}
-.zt-zone{display:flex;align-items:center;gap:.8rem}
-.zt-icon{font-size:1rem}
-.zt-name{font-size:.9rem;font-weight:400}
-.zt-desc{font-size:.74rem;color:var(--muted);margin-top:.15rem}
-.zt-badge{font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;background:var(--clay-light);color:var(--clay2);padding:.2rem .6rem;border-radius:2px;white-space:nowrap}
-.zt-price{font-family:'Cormorant',serif;font-size:1.1rem;color:var(--dark);text-align:right}
-.zt-pack{font-size:.72rem;color:var(--muted);text-align:right;margin-top:.1rem}
-.zt-cta{font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);background:none;border:none;cursor:none;padding:.4rem .8rem;border:1px solid var(--border);transition:all .2s;white-space:nowrap}
-.zt-cta:hover{border-color:var(--clay);background:var(--clay-light)}
-.zonas-note{margin-top:2rem;font-size:.78rem;font-weight:300;color:var(--muted);line-height:1.8}
-.zonas-cta{margin-top:3rem;display:flex;gap:1rem;align-items:center}
-
-/* ══ EQUIPA ══ */
-.equipa{padding:7rem 3.5rem;background:var(--cream)}
-.equipa-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4.5rem}
-.equipa-sub{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.9}
-.equipa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.ecard{background:var(--card);overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:none}
-.ecard:hover{transform:translateY(-4px);box-shadow:0 16px 50px rgba(21,18,16,.09)}
-.ecard-photo-wrap{overflow:hidden;position:relative}
-.ecard-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;filter:grayscale(18%);transition:filter .5s,transform .6s}
-.ecard:hover .ecard-photo{filter:grayscale(0%);transform:scale(1.03)}
-.ecard-info{padding:1.8rem 2rem 1.6rem;border-top:2px solid transparent;transition:border-color .3s}
-.ecard:hover .ecard-info{border-color:var(--clay)}
-.ecard-name{font-family:'Cormorant',serif;font-size:1.2rem;font-weight:400;margin-bottom:.2rem}
-.ecard-role{font-size:.6rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--clay);margin-bottom:.8rem}
-.ecard-bio{font-size:.78rem;font-weight:300;color:var(--muted);line-height:1.8;margin-bottom:1rem}
-.ecard-badges{display:flex;gap:.4rem;flex-wrap:wrap}
-.ecard-badge{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:.2rem .55rem}
-
-/* ══ GALERIA ══ */
-.galeria-section{padding:7rem 3.5rem;background:var(--white)}
-.galeria-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3.5rem}
-.galeria-note{font-size:.8rem;font-weight:300;color:var(--muted)}
-.galeria-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:320px 320px;gap:3px}
-.gcell{overflow:hidden;position:relative}
-.gcell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease,filter .4s}
-.gcell:hover img{transform:scale(1.06);filter:brightness(1.04)}
-.gcell.tall{grid-row:1/3}
-.gcap{position:absolute;bottom:1rem;left:1rem;font-size:.58rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(21,18,16,.38);padding:.3rem .65rem;backdrop-filter:blur(4px)}
-
-/* ══ TESTEMUNHOS — horizontal scroll ══ */
-.testemunhos{padding:7rem 0;background:var(--warm);overflow:hidden}
-.test-header{padding:0 3.5rem;margin-bottom:3.5rem}
-.test-scroll{display:flex;gap:2px;overflow-x:auto;padding:0 3.5rem 1.5rem;scrollbar-width:none;cursor:grab;user-select:none}
-.test-scroll::-webkit-scrollbar{display:none}
-.titem{background:var(--card);padding:2.5rem;min-width:340px;max-width:340px;flex-shrink:0;position:relative;transition:transform .3s}
-.titem:hover{transform:translateY(-3px)}
-.titem::before{content:'"';font-family:'Cormorant',serif;font-size:5rem;color:var(--clay);opacity:.12;position:absolute;top:.2rem;left:1rem;line-height:1;pointer-events:none}
-.titem-stars{display:flex;gap:3px;margin-bottom:1.2rem}
-.tstar{width:9px;height:9px;background:var(--clay);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.titem-quote{font-family:'Cormorant',serif;font-size:1.05rem;font-weight:400;font-style:italic;color:var(--mid);line-height:1.72;margin-bottom:1.8rem}
-.titem-bottom{display:flex;align-items:center;gap:.8rem}
-.titem-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex-shrink:0;filter:grayscale(20%)}
-.titem-author{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.titem-since{font-size:.62rem;color:var(--faint);margin-top:.1rem}
-.test-nav{display:flex;gap:.5rem;padding:0 3.5rem;margin-top:1.5rem}
-.test-btn{width:36px;height:36px;border:1px solid var(--border2);background:none;cursor:none;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--muted);transition:all .2s}
-.test-btn:hover{border-color:var(--clay);color:var(--clay)}
-
-/* ══ FAQ ══ */
-.faq-section{padding:7rem 3.5rem;background:var(--white)}
-.faq-inner{display:grid;grid-template-columns:1fr 1.6fr;gap:8rem;align-items:start}
-.faq-side{position:sticky;top:7rem}
-.faq-side-quote{font-family:'Cormorant',serif;font-size:1.5rem;font-weight:300;font-style:italic;color:var(--mid);line-height:1.6;margin-top:2.5rem;padding-left:1.5rem;border-left:2px solid var(--clay-light)}
-.faq-item{border-bottom:1px solid var(--border);padding:1.5rem 0;cursor:none}
-.faq-item:first-of-type{border-top:1px solid var(--border)}
-.faq-q{display:flex;align-items:center;justify-content:space-between;font-size:.9rem;font-weight:400;color:var(--dark);letter-spacing:.01em;user-select:none}
-.faq-icon{font-size:1rem;color:var(--clay);transition:transform .3s;flex-shrink:0;margin-left:1rem;font-family:monospace}
-.faq-item.open .faq-icon{transform:rotate(45deg)}
-.faq-a{font-size:.83rem;font-weight:300;color:var(--muted);line-height:1.9;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
-.faq-item.open .faq-a{max-height:300px;padding-top:1rem}
-
-/* ══ PROMO BANNER ══ */
-.promo{background:var(--clay);padding:.65rem 2rem;text-align:center;font-size:.65rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--dark)}
-.promo a{color:var(--dark);text-decoration:underline;cursor:none}
-
-/* ══ BOOKING SECTION ══ */
-.booking-section{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden}
-.booking-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(.65) saturate(.85)}
-.booking-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
-.booking-inner{position:relative;z-index:2;padding:5.5rem 3.5rem;max-width:620px}
-.booking-eyebrow{font-size:.62rem;font-weight:400;letter-spacing:.26em;text-transform:uppercase;color:var(--clay);margin-bottom:1.5rem;display:flex;align-items:center;gap:.8rem}
-.booking-eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--clay)}
-.booking-h{font-family:'Cormorant',serif;font-size:clamp(2.4rem,4.5vw,4rem);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:1.2rem}
-.booking-h em{font-style:italic;color:var(--clay)}
-.booking-sub{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.9;margin-bottom:2.5rem}
-.booking-info-strip{display:flex;gap:3rem;margin-top:3.5rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
-.bi-label{font-size:.58rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--clay);margin-bottom:.4rem}
-.bi-val{font-size:.82rem;font-weight:300;color:rgba(255,255,255,.5);line-height:1.9}
-
-/* ══ CONTACT ══ */
-.contact-split{display:grid;grid-template-columns:1fr 1fr}
-.map-frame{width:100%;height:100%;min-height:420px;border:none;filter:sepia(15%) contrast(1.08) saturate(.8)}
-.contact-info{background:var(--warm);padding:4.5rem 4rem;display:flex;flex-direction:column;justify-content:center}
-.contact-title{font-family:'Cormorant',serif;font-size:1.8rem;font-weight:400;margin-bottom:2.5rem}
-.contact-detail{display:flex;gap:1rem;margin-bottom:2rem;align-items:flex-start}
-.cd-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem;opacity:.7}
-.cd-label{font-size:.58rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--clay);margin-bottom:.25rem}
-.cd-val{font-size:.84rem;font-weight:300;color:var(--mid);line-height:1.8}
-
-/* ══ NEWSLETTER ══ */
-.newsletter{background:var(--dark);padding:4rem 3.5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap}
-.nl-title{font-family:'Cormorant',serif;font-size:1.5rem;font-weight:300;color:var(--white);margin-bottom:.3rem}
-.nl-sub{font-size:.78rem;font-weight:300;color:rgba(255,255,255,.35)}
-.nl-form{display:flex;flex:1;max-width:420px}
-.nl-input{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-right:none;color:var(--white);padding:.85rem 1.2rem;font-family:'Inter',sans-serif;font-size:.84rem;font-weight:300;outline:none;transition:border-color .2s}
-.nl-input::placeholder{color:rgba(255,255,255,.28)}
-.nl-input:focus{border-color:var(--clay)}
-.nl-btn{font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--dark);background:var(--clay);border:none;padding:.85rem 1.8rem;cursor:none;transition:background .2s}
-.nl-btn:hover{background:var(--clay2)}
-
-/* ══ FOOTER ══ */
-footer{background:#0E0C0A;padding:4.5rem 3.5rem 2rem;border-top:1px solid rgba(255,255,255,.05)}
-.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3.5rem;border-bottom:1px solid rgba(255,255,255,.05)}
-.footer-brand{font-family:'Cormorant',serif;font-size:1.4rem;font-weight:300;color:var(--white);margin-bottom:.6rem}
-.footer-brand span{color:var(--clay);font-style:italic}
-.footer-tagline{font-size:.78rem;font-weight:300;color:rgba(255,255,255,.28);max-width:220px;line-height:2;margin-bottom:1.8rem}
-.footer-social{display:flex;gap:.5rem}
-.footer-social a{width:34px;height:34px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.28);text-decoration:none;font-size:.7rem;font-weight:400;letter-spacing:.04em;transition:all .2s;cursor:none}
-.footer-social a:hover{border-color:var(--clay);color:var(--clay)}
-.fcol-title{font-size:.58rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--clay);margin-bottom:1.4rem}
-.fcol ul{list-style:none}
-.fcol li{font-size:.78rem;font-weight:300;line-height:2.3;color:rgba(255,255,255,.28)}
-.fcol a{color:inherit;text-decoration:none;transition:color .2s;cursor:none}
-.fcol a:hover{color:rgba(255,255,255,.7)}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;font-size:.68rem;font-weight:300;color:rgba(255,255,255,.16);flex-wrap:wrap;gap:.5rem}
-
-/* ══ MODAL ══ */
-.modal-bd{position:fixed;inset:0;z-index:500;background:rgba(21,18,16,.7);backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:2rem 1rem}
-.modal-bd.open{display:flex}
-.modal{background:var(--white);width:100%;max-width:840px;margin:auto;position:relative;animation:slideUp .4s ease}
-@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-.modal-close{position:absolute;top:1.5rem;right:1.8rem;font-size:1.4rem;color:var(--muted);cursor:none;background:none;border:none;line-height:1;transition:color .2s;z-index:2}
-.modal-close:hover{color:var(--dark)}
-.modal-progress{display:flex;background:var(--cream);border-bottom:1px solid var(--border)}
-.mpstep{flex:1;padding:1rem 1.5rem;font-size:.6rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);border-bottom:2px solid transparent;transition:all .25s}
-.mpstep.done{color:var(--clay);border-bottom-color:var(--clay)}
-.mpstep.current{color:var(--dark);border-bottom-color:var(--dark)}
-.modal-step{display:none;padding:2.5rem 3rem}
-.modal-step.active{display:block}
-.modal-step-title{font-family:'Cormorant',serif;font-size:1.7rem;font-weight:400;margin-bottom:.3rem}
-.modal-step-sub{font-size:.8rem;font-weight:300;color:var(--muted);margin-bottom:2.2rem}
-.zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:1.5rem}
-.zone-opt{background:var(--cream);padding:1.3rem;cursor:none;border:1px solid transparent;transition:all .2s;text-align:center}
-.zone-opt:hover{border-color:var(--border2);background:var(--white)}
-.zone-opt.sel{border-color:var(--clay);background:var(--white)}
-.zone-icon{font-size:1.4rem;margin-bottom:.5rem}
-.zone-name{font-family:'Cormorant',serif;font-size:1rem;font-weight:400;color:var(--dark);margin-bottom:.2rem}
-.zone-price{font-size:.74rem;font-weight:300;color:var(--clay2)}
-.svc-list{display:flex;flex-direction:column;gap:2px;margin-bottom:1.5rem}
-.svc-opt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;background:var(--cream);border:1px solid var(--border);padding:1.2rem 1.5rem;cursor:none;transition:all .2s}
-.svc-opt:hover{border-color:var(--border2);background:var(--white)}
-.svc-opt.sel{border-color:var(--clay);background:var(--white)}
-.svc-opt-name{font-family:'Cormorant',serif;font-size:1.05rem;font-weight:400}
-.svc-opt-desc{font-size:.76rem;font-weight:300;color:var(--muted);margin-top:.15rem}
-.svc-price{font-family:'Cormorant',serif;font-size:1.15rem;color:var(--clay2)}
-.svc-dur{font-size:.64rem;color:var(--muted);text-align:right;margin-top:.1rem}
-.cal-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.5rem}
-.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
-.cal-month{font-family:'Cormorant',serif;font-size:1.1rem}
-.cal-nav{background:none;border:1px solid var(--border);color:var(--muted);width:30px;height:30px;cursor:none;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.cal-nav:hover{border-color:var(--clay);color:var(--clay)}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
-.cal-dow{font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding:.3rem 0 .5rem}
-.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:300;cursor:none;border:1px solid transparent;transition:all .2s}
-.cal-day:hover:not(.empty):not(.past){border-color:var(--border2)}
-.cal-day.past,.cal-day.empty{color:var(--faint);cursor:default;pointer-events:none}
-.cal-day.sel{background:var(--dark);color:var(--white)}
-.cal-day.today{color:var(--clay);font-weight:500}
-.slots-title{font-size:.62rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
-.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.slot{background:var(--cream);border:1px solid var(--border);padding:.55rem;font-size:.78rem;font-weight:300;text-align:center;cursor:none;transition:all .2s}
-.slot:hover:not(.busy){border-color:var(--clay)}
-.slot.sel{background:var(--dark);color:var(--white);border-color:var(--dark)}
-.slot.busy{color:var(--faint);text-decoration:line-through;cursor:default;pointer-events:none}
-.confirm-box{background:var(--cream);padding:2rem;margin-bottom:1.5rem;border:1px solid var(--border)}
-.confirm-row{display:flex;justify-content:space-between;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--border);font-size:.88rem}
-.confirm-row:last-child{border-bottom:none}
-.confirm-label{color:var(--muted);font-size:.72rem;font-weight:300}
-.confirm-val{font-family:'Cormorant',serif;font-size:1rem}
-.confirm-total{display:flex;justify-content:space-between;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--border2)}
-.confirm-total span:first-child{font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
-.confirm-total span:last-child{font-family:'Cormorant',serif;font-size:1.5rem;color:var(--clay2)}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
-.form-field{display:flex;flex-direction:column;gap:.4rem}
-.form-field label{font-size:.6rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-.form-field input,.form-field select{background:var(--cream);border:1px solid var(--border);color:var(--dark);padding:.8rem 1rem;font-family:'Inter',sans-serif;font-size:.86rem;font-weight:300;outline:none;transition:border-color .2s;appearance:none}
-.form-field input:focus,.form-field select:focus{border-color:var(--clay)}
-.form-field.full{grid-column:1/-1}
-.form-note{font-size:.7rem;font-weight:300;color:var(--muted);line-height:1.8;margin-top:.5rem}
-.modal-footer{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;border-top:1px solid var(--border);background:var(--cream)}
-.btn-back{background:none;border:1px solid var(--border);color:var(--muted);font-size:.68rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;padding:.75rem 1.6rem;cursor:none;font-family:'Inter',sans-serif;transition:all .2s}
-.btn-back:hover{border-color:var(--clay);color:var(--clay)}
-.btn-next{font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--white);background:var(--dark);border:none;padding:.85rem 2.2rem;cursor:none;font-family:'Inter',sans-serif;transition:background .2s}
-.btn-next:hover{background:var(--clay)}
-.btn-next:disabled{opacity:.28;cursor:default}
-.success-screen{display:none;flex-direction:column;align-items:center;justify-content:center;padding:5rem 3rem;text-align:center}
-.success-screen.show{display:flex}
-.success-ring{width:64px;height:64px;border:1px solid var(--clay);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:2rem;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(191,160,122,.3)}50%{box-shadow:0 0 0 10px rgba(191,160,122,0)}}
-.success-ring svg{width:22px;height:22px;stroke:var(--clay)}
-.success-title{font-family:'Cormorant',serif;font-size:2rem;font-weight:400;margin-bottom:.8rem}
-.success-sub{font-size:.88rem;font-weight:300;color:var(--muted);line-height:1.9;max-width:420px}
-.success-actions{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap;justify-content:center}
-
-/* ══ FLOAT WA ══ */
-.float-wa{position:fixed;bottom:2rem;right:2rem;z-index:200;width:50px;height:50px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(37,211,102,.3);cursor:none;text-decoration:none;transition:transform .2s;animation:wap 3.5s ease-in-out infinite}
-.float-wa:hover{transform:scale(1.1)}
-.float-wa svg{width:24px;height:24px;fill:white}
-@keyframes wap{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.3)}50%{box-shadow:0 4px 28px rgba(37,211,102,.55)}}
+body{font-family:'Manrope',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 2rem}
 
 /* ══ HELPERS ══ */
-.sec-tag{font-size:.6rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:var(--clay);display:flex;align-items:center;gap:.8rem;margin-bottom:1.4rem}
-.sec-tag::before{content:'';display:block;width:20px;height:1px;background:var(--clay)}
-.sec-heading{font-family:'Cormorant',serif;font-size:clamp(1.9rem,3vw,2.8rem);font-weight:300;line-height:1.18;color:var(--dark)}
-.sec-heading em{font-style:italic}
-.fade-up{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s ease}
-.fade-up.in{opacity:1;transform:none}
-.btn-dark{font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--white);background:var(--dark);text-decoration:none;padding:.9rem 2rem;border:1px solid var(--dark);transition:all .25s;cursor:none;display:inline-block}
-.btn-dark:hover{background:var(--clay);border-color:var(--clay)}
-.btn-ghost{font-size:.68rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--dark);text-decoration:none;padding:.9rem 2rem;border:1px solid var(--border2);transition:border-color .25s;cursor:none;display:inline-block}
-.btn-ghost:hover{border-color:var(--clay2)}
+.eyebrow{font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose-deep);display:inline-flex;align-items:center;gap:.7rem}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--rose)}
+.eyebrow.center{justify-content:center}
+.h-display{font-family:'Fraunces',serif;font-weight:400;line-height:1.06;letter-spacing:-.01em;color:var(--ink)}
+.h-display em{font-style:italic;color:var(--rose-deep)}
+.sec-head{font-family:'Fraunces',serif;font-size:clamp(2rem,3.4vw,3rem);font-weight:400;line-height:1.12;letter-spacing:-.01em}
+.sec-head em{font-style:italic;color:var(--rose-deep)}
+.lead{font-size:1rem;font-weight:300;color:var(--muted);line-height:1.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:.95rem 1.9rem;border-radius:999px;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:transform .2s ease,background .25s,color .25s,border-color .25s,box-shadow .25s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--rose);color:var(--white);box-shadow:0 12px 26px -12px rgba(178,101,118,.7)}
+.btn-primary:hover{background:var(--rose-deep);box-shadow:0 16px 30px -12px rgba(138,74,91,.75)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--rose-deep)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose-deep)}
+.btn-outline-w{background:rgba(255,255,255,.06);color:var(--white);border-color:rgba(255,255,255,.4)}
+.btn-outline-w:hover{border-color:var(--white);background:rgba(255,255,255,.14)}
+.section{padding:6.5rem 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
-@media(max-width:960px){
-  body{cursor:auto}#cur,#ring{display:none}
-  nav{padding:0 1.5rem}.nav-links{display:none}.nav-tel{display:none}
-  .nav-hamburger{display:flex}
-  .hero-content{flex-direction:column;padding:0 1.5rem 3.5rem;gap:2rem}
-  .hero-right{display:none}
-  .about{grid-template-columns:1fr}.about-text{padding:3.5rem 2rem}
-  .trat-grid{grid-template-columns:1fr}.tratamentos{padding:4.5rem 1.5rem}
-  .ba-grid{grid-template-columns:1fr}.ba-header{grid-template-columns:1fr}.before-after{padding:4.5rem 1.5rem}
-  .how-inner{grid-template-columns:1fr}.how-sticky{position:static}.how{padding:4.5rem 1.5rem}
-  .zonas{padding:4.5rem 1.5rem}
-  .equipa-grid{grid-template-columns:1fr}.equipa-header{grid-template-columns:1fr}.equipa{padding:4.5rem 1.5rem}
-  .galeria-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gcell.tall{grid-row:auto}.galeria-section{padding:4.5rem 1.5rem}
-  .test-scroll{padding:0 1.5rem 1.5rem}.test-header,.test-nav{padding:0 1.5rem}
-  .faq-inner{grid-template-columns:1fr}.faq-section{padding:4.5rem 1.5rem}
-  .contact-split{grid-template-columns:1fr}
+/* ══ TOPBAR ══ */
+.topbar{background:var(--plum);color:rgba(255,255,255,.8);text-align:center;font-size:.72rem;font-weight:400;letter-spacing:.08em;padding:.6rem 1rem}
+.topbar a{color:var(--white);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ══ HEADER ══ */
+.site-header{position:sticky;top:0;z-index:300;background:rgba(250,246,244,.85);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s,background .3s}
+.site-header.scrolled{border-color:var(--line);box-shadow:0 6px 30px -22px rgba(42,30,35,.6)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand span{color:var(--rose)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.82rem;font-weight:500;color:var(--ink2);text-decoration:none;position:relative;padding:.3rem 0;transition:color .25s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--rose);border-radius:2px;transition:width .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.header-right{display:flex;align-items:center;gap:1.2rem}
+.header-tel{font-size:.82rem;font-weight:600;color:var(--ink);text-decoration:none}
+.header-tel:hover{color:var(--rose-deep)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+.mobile-menu{display:none;flex-direction:column;gap:.2rem;padding:1rem 2rem 1.6rem;background:var(--paper);border-bottom:1px solid var(--line)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:.7rem 0;font-size:.95rem;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:1rem}
+
+/* ══ HERO ══ */
+.hero{position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center;padding-top:5rem;padding-bottom:5rem}
+.hero-h1{font-family:'Fraunces',serif;font-size:clamp(2.9rem,5.6vw,5rem);font-weight:400;line-height:1.02;letter-spacing:-.02em;margin:1.6rem 0 1.4rem}
+.hero-h1 em{font-style:italic;color:var(--rose-deep)}
+.hero-sub{font-size:1.05rem;font-weight:300;color:var(--muted);line-height:1.8;max-width:440px;margin-bottom:2.2rem}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.hero-stats{display:flex;gap:2.4rem;flex-wrap:wrap;padding-top:2rem;border-top:1px solid var(--line)}
+.hstat-n{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:500;color:var(--ink);line-height:1}
+.hstat-l{font-size:.72rem;font-weight:500;color:var(--muted);margin-top:.4rem;letter-spacing:.02em}
+.hero-media{position:relative}
+.hero-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
+.hero-badge{position:absolute;left:-1.4rem;bottom:2.2rem;background:var(--white);border-radius:var(--r);padding:1.1rem 1.3rem;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:.9rem}
+.hero-badge-stars{color:var(--rose);font-size:.9rem;letter-spacing:.1em}
+.hero-badge-n{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:500;line-height:1}
+.hero-badge-l{font-size:.68rem;color:var(--muted);margin-top:.2rem}
+.hero-chip{position:absolute;right:-.6rem;top:2rem;background:var(--plum);color:var(--white);border-radius:999px;padding:.6rem 1.1rem;font-size:.72rem;font-weight:600;letter-spacing:.08em;box-shadow:var(--shadow-sm)}
+
+/* ══ TRUST ══ */
+.trust{background:var(--blush)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding-top:2.4rem;padding-bottom:2.4rem}
+.trust-item{display:flex;gap:.9rem;align-items:flex-start}
+.trust-ic{font-size:1.3rem;line-height:1}
+.trust-l{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:.25rem}
+.trust-v{font-size:.9rem;font-weight:400;color:var(--ink2);line-height:1.5}
+
+/* ══ ABOUT ══ */
+.about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:4.5rem;align-items:center}
+.about-media{position:relative}
+.about-img-a{width:82%;aspect-ratio:3/4;object-fit:cover;border-radius:24px;box-shadow:var(--shadow-sm)}
+.about-img-b{position:absolute;right:0;bottom:-2rem;width:52%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:8px solid var(--paper);box-shadow:var(--shadow-sm)}
+.about-tag{position:absolute;left:0;top:-1.4rem;background:var(--white);border-radius:999px;padding:.55rem 1.1rem;font-family:'Fraunces',serif;font-style:italic;font-size:.95rem;color:var(--rose-deep);box-shadow:var(--shadow-sm)}
+.about-body{font-size:1rem;font-weight:300;color:var(--muted);line-height:1.9;margin:1.6rem 0}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin:2rem 0}
+.pillar{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r-sm);padding:1.3rem}
+.pillar-t{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:.35rem;display:flex;align-items:center;gap:.5rem}
+.pillar-t::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.pillar-d{font-size:.82rem;font-weight:300;color:var(--muted);line-height:1.65}
+.certs{display:flex;gap:.5rem;flex-wrap:wrap}
+.cert{font-size:.68rem;font-weight:600;letter-spacing:.04em;color:var(--ink2);background:var(--blush2);border-radius:999px;padding:.4rem .9rem}
+
+/* ══ TREATMENTS ══ */
+.treatments{background:var(--paper2)}
+.sec-top{max-width:620px;margin-bottom:3.5rem}
+.sec-top .sec-head{margin-top:1.2rem}
+.treat-row{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;padding:2.5rem 0;border-top:1px solid var(--line)}
+.treat-row:last-child{border-bottom:1px solid var(--line)}
+.treat-row:nth-child(even) .treat-media{order:2}
+.treat-media{overflow:hidden;border-radius:24px;position:relative}
+.treat-media img{width:100%;aspect-ratio:16/11;object-fit:cover;transition:transform .8s ease}
+.treat-row:hover .treat-media img{transform:scale(1.05)}
+.treat-num{font-family:'Fraunces',serif;font-style:italic;font-size:1rem;color:var(--rose)}
+.treat-name{font-family:'Fraunces',serif;font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:400;margin:.4rem 0 1rem}
+.treat-desc{font-size:.95rem;font-weight:300;color:var(--muted);line-height:1.85;margin-bottom:1.6rem;max-width:460px}
+.treat-meta{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.treat-price{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500;color:var(--ink)}
+.treat-dur{font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.02em}
+
+/* ══ BEFORE / AFTER ══ */
+.before-after{background:var(--plum);color:var(--white)}
+.ba-top{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:3.5rem}
+.before-after .sec-head{color:var(--white)}
+.before-after .eyebrow{color:#E7B8C2}
+.before-after .eyebrow::before{background:#E7B8C2}
+.ba-note{font-size:.92rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.85;border-left:2px solid rgba(231,184,194,.4);padding-left:1.4rem}
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.ba-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);overflow:hidden}
+.ba-slider{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:ew-resize}
+.ba-before,.ba-after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-after{clip-path:inset(0 50% 0 0);transition:clip-path .05s}
+.ba-handle-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;width:40px;height:40px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--plum);pointer-events:none;box-shadow:0 2px 14px rgba(0,0,0,.4)}
+.ba-labels{position:absolute;top:.8rem;left:0;right:0;display:flex;justify-content:space-between;padding:0 .8rem;z-index:5;pointer-events:none}
+.ba-label{font-size:.6rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:rgba(20,14,17,.6);color:var(--white);padding:.28rem .65rem;border-radius:999px;backdrop-filter:blur(4px)}
+.ba-info{padding:1.3rem 1.4rem}
+.ba-zone{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#E7B8C2;margin-bottom:.3rem}
+.ba-sessions{font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5)}
+
+/* ══ HOW ══ */
+.how{background:var(--blush2)}
+.how-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:3.5rem}
+.how-step{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem 1.4rem;position:relative;transition:transform .3s,box-shadow .3s}
+.how-step:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm)}
+.how-n{width:42px;height:42px;border-radius:50%;background:var(--rose-soft);color:var(--rose-deep);font-family:'Fraunces',serif;font-size:1.1rem;font-weight:500;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem}
+.how-t{font-size:.95rem;font-weight:700;margin-bottom:.5rem;line-height:1.3}
+.how-d{font-size:.8rem;font-weight:300;color:var(--muted);line-height:1.7}
+.how-tech{margin-top:1.4rem;background:var(--plum);color:var(--white);border-radius:var(--r);padding:2.4rem;display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
+.how-tech-label{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#E7B8C2;margin-bottom:.6rem}
+.how-tech-name{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:400;margin-bottom:.7rem}
+.how-tech-desc{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;max-width:460px}
+.how-tech-stats{display:flex;gap:2rem;justify-content:flex-end}
+.htn{font-family:'Fraunces',serif;font-size:2rem;font-weight:500;color:#E7B8C2}
+.htl{font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:.3rem}
+
+/* ══ PRICES ══ */
+.prices{background:var(--paper2)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3.5rem}
+.price-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
+.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm);border-color:var(--rose-soft)}
+.price-card.featured{background:var(--plum);color:var(--white);border-color:var(--plum)}
+.pc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.pc-ic{font-size:1.6rem}
+.pc-badge{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--rose-soft);color:var(--rose-deep);padding:.3rem .7rem;border-radius:999px}
+.price-card.featured .pc-badge{background:rgba(231,184,194,.2);color:#E7B8C2}
+.pc-name{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:500;margin-bottom:.35rem}
+.pc-desc{font-size:.82rem;font-weight:300;color:var(--muted);line-height:1.6;margin-bottom:1.2rem;flex:1}
+.price-card.featured .pc-desc{color:rgba(255,255,255,.55)}
+.pc-metrow{display:flex;gap:1.2rem;font-size:.72rem;font-weight:500;color:var(--muted);margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+.price-card.featured .pc-metrow{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.14)}
+.pc-price{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:500}
+.pc-pack{font-size:.76rem;font-weight:400;color:var(--muted);margin-bottom:1.2rem}
+.price-card.featured .pc-pack{color:rgba(255,255,255,.55)}
+.pc-btn{width:100%}
+.price-card.featured .btn-outline{color:var(--white);border-color:rgba(255,255,255,.4)}
+.price-card.featured .btn-outline:hover{background:rgba(255,255,255,.12);border-color:var(--white)}
+.prices-note{margin-top:2rem;font-size:.82rem;font-weight:300;color:var(--muted);line-height:1.8;text-align:center;max-width:720px;margin-left:auto;margin-right:auto}
+
+/* ══ TEAM ══ */
+.team{background:var(--paper)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3.5rem}
+.tcard{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.tcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm)}
+.tcard-photo{width:100%;aspect-ratio:1;object-fit:cover;object-position:center top}
+.tcard-body{padding:1.6rem}
+.tcard-name{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:500;margin-bottom:.2rem}
+.tcard-role{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:1rem}
+.tcard-bio{font-size:.85rem;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:1.1rem}
+.tcard-badges{display:flex;gap:.4rem;flex-wrap:wrap}
+.tcard-badge{font-size:.66rem;font-weight:500;color:var(--ink2);background:var(--blush2);border-radius:999px;padding:.3rem .7rem}
+
+/* ══ GALLERY ══ */
+.gallery{background:var(--paper2)}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:1rem;margin-top:3.5rem}
+.gcell{overflow:hidden;border-radius:var(--r);position:relative}
+.gcell img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gcell:hover img{transform:scale(1.06)}
+.gcell.big{grid-column:span 2;grid-row:span 2}
+.gcell.wide{grid-column:span 2}
+.gcap{position:absolute;left:1rem;bottom:1rem;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--white);background:rgba(20,14,17,.42);backdrop-filter:blur(4px);padding:.35rem .7rem;border-radius:999px}
+
+/* ══ TESTIMONIALS ══ */
+.testimonials{background:var(--blush)}
+.test-cols{columns:3;column-gap:1.4rem;margin-top:3.5rem}
+.titem{break-inside:avoid;background:var(--paper2);border-radius:var(--r);padding:1.8rem;margin-bottom:1.4rem;border:1px solid var(--line)}
+.titem-stars{display:flex;gap:3px;margin-bottom:1rem}
+.tstar{width:11px;height:11px;background:var(--rose);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.titem-quote{font-family:'Fraunces',serif;font-size:1.02rem;font-weight:400;font-style:italic;color:var(--ink2);line-height:1.65;margin-bottom:1.4rem}
+.titem-author{font-size:.78rem;font-weight:700;color:var(--ink)}
+.titem-since{font-size:.68rem;color:var(--muted);margin-top:.2rem}
+
+/* ══ FAQ ══ */
+.faq{background:var(--paper)}
+.faq-head{text-align:center;max-width:600px;margin:0 auto 3rem}
+.faq-head .sec-head{margin-top:1rem}
+.faq-list{max-width:780px;margin:0 auto}
+.faq-item{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper2);margin-bottom:.8rem;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.faq-item.open{border-color:var(--rose-soft);box-shadow:var(--shadow-sm)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.98rem;font-weight:600;color:var(--ink);padding:1.3rem 1.6rem;cursor:pointer;user-select:none}
+.faq-icon{font-size:1.2rem;color:var(--rose);flex-shrink:0;transition:transform .3s;font-family:'Manrope',sans-serif}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+.faq-a{font-size:.9rem;font-weight:300;color:var(--muted);line-height:1.85;max-height:0;overflow:hidden;padding:0 1.6rem;transition:max-height .4s ease,padding .4s ease}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.6rem 1.4rem}
+.faq-cta{text-align:center;margin-top:2.5rem}
+
+/* ══ BOOKING CTA ══ */
+.booking{background:var(--paper2);padding:5rem 0}
+.booking-inner{position:relative;border-radius:32px;overflow:hidden;padding:4.5rem 4rem}
+.booking-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.booking-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(42,30,35,.92) 0%,rgba(42,30,35,.72) 55%,rgba(42,30,35,.35) 100%)}
+.booking-content{position:relative;z-index:2;max-width:560px;color:var(--white)}
+.booking-content .eyebrow{color:#E7B8C2}
+.booking-content .eyebrow::before{background:#E7B8C2}
+.booking-h{font-family:'Fraunces',serif;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:400;line-height:1.08;margin:1.2rem 0 1.2rem}
+.booking-h em{font-style:italic;color:#E7B8C2}
+.booking-sub{font-size:1rem;font-weight:300;color:rgba(255,255,255,.65);line-height:1.85;margin-bottom:2rem;max-width:440px}
+.booking-info{display:flex;gap:2.6rem;flex-wrap:wrap;margin-top:2.6rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.16)}
+.bi-l{font-size:.64rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#E7B8C2;margin-bottom:.4rem}
+.bi-v{font-size:.88rem;font-weight:300;color:rgba(255,255,255,.7);line-height:1.7}
+
+/* ══ CONTACT ══ */
+.contact{background:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:stretch}
+.map-frame{width:100%;height:100%;min-height:440px;border:none;border-radius:var(--r);filter:grayscale(10%) contrast(1.02)}
+.contact-info{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:3rem}
+.contact-title{font-family:'Fraunces',serif;font-size:1.9rem;font-weight:400;margin-bottom:2rem}
+.contact-title em{font-style:italic;color:var(--rose-deep)}
+.cd{display:flex;gap:1rem;margin-bottom:1.6rem;align-items:flex-start}
+.cd-ic{font-size:1.2rem;flex-shrink:0}
+.cd-l{font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:.25rem}
+.cd-v{font-size:.9rem;font-weight:300;color:var(--ink2);line-height:1.7}
+
+/* ══ NEWSLETTER ══ */
+.newsletter{background:var(--blush)}
+.nl-inner{display:flex;align-items:center;justify-content:space-between;gap:2.5rem;flex-wrap:wrap;padding:3rem 0}
+.nl-title{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:400;margin-bottom:.3rem}
+.nl-title em{font-style:italic;color:var(--rose-deep)}
+.nl-sub{font-size:.88rem;font-weight:300;color:var(--muted)}
+.nl-form{display:flex;gap:.6rem;flex:1;max-width:460px;min-width:280px}
+.nl-input{flex:1;background:var(--paper2);border:1px solid var(--line2);border-radius:999px;padding:.9rem 1.4rem;font-family:'Manrope',sans-serif;font-size:.9rem;font-weight:300;outline:none;transition:border-color .2s}
+.nl-input:focus{border-color:var(--rose)}
+
+/* ══ FOOTER ══ */
+footer{background:var(--plum);color:rgba(255,255,255,.55);padding:4.5rem 0 2rem}
+.footer-top{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:500;color:var(--white);margin-bottom:.6rem}
+.footer-brand span{color:#E7B8C2}
+.footer-tagline{font-size:.85rem;font-weight:300;color:rgba(255,255,255,.4);max-width:250px;line-height:1.85;margin-bottom:1.6rem}
+.footer-social{display:flex;gap:.5rem}
+.footer-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);text-decoration:none;font-size:.72rem;font-weight:600;transition:all .25s}
+.footer-social a:hover{background:var(--rose);border-color:var(--rose);color:var(--white)}
+.fcol-title{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E7B8C2;margin-bottom:1.3rem}
+.fcol ul{list-style:none}
+.fcol li{font-size:.86rem;font-weight:300;line-height:2.2}
+.fcol a{color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.fcol a:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;font-size:.75rem;font-weight:300;color:rgba(255,255,255,.35);flex-wrap:wrap;gap:.6rem}
+.footer-bottom a{color:rgba(255,255,255,.45);text-decoration:none;margin-left:1.5rem}
+.footer-bottom a:hover{color:var(--white)}
+
+/* ══ FLOAT WA ══ */
+.float-wa{position:fixed;bottom:1.6rem;right:1.6rem;z-index:200;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.4);text-decoration:none;transition:transform .2s}
+.float-wa:hover{transform:scale(1.1)}
+.float-wa svg{width:26px;height:26px;fill:#fff}
+
+/* ══ MODAL ══ */
+.modal-bd{position:fixed;inset:0;z-index:500;background:rgba(42,30,35,.55);backdrop-filter:blur(8px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:2rem 1rem}
+.modal-bd.open{display:flex}
+.modal{background:var(--paper2);width:100%;max-width:840px;margin:auto;position:relative;border-radius:var(--r);overflow:hidden;animation:slideUp .4s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:1.2rem;right:1.4rem;font-size:1.5rem;color:var(--muted);cursor:pointer;background:none;border:none;line-height:1;z-index:2;width:34px;height:34px;border-radius:50%;transition:background .2s,color .2s}
+.modal-close:hover{background:var(--blush2);color:var(--ink)}
+.modal-progress{display:flex;background:var(--paper);border-bottom:1px solid var(--line)}
+.mpstep{flex:1;padding:1rem 1.5rem;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border-bottom:2px solid transparent;transition:all .25s}
+.mpstep.done{color:var(--rose);border-bottom-color:var(--rose)}
+.mpstep.current{color:var(--ink);border-bottom-color:var(--ink)}
+.modal-step{display:none;padding:2.5rem 3rem}
+.modal-step.active{display:block}
+.modal-step-title{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:500;margin-bottom:.3rem}
+.modal-step-sub{font-size:.85rem;font-weight:300;color:var(--muted);margin-bottom:2rem}
+.zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.5rem}
+.zone-opt{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:1.3rem;cursor:pointer;transition:all .2s;text-align:center}
+.zone-opt:hover{border-color:var(--line2)}
+.zone-opt.sel{border-color:var(--rose);background:var(--blush2)}
+.zone-icon{font-size:1.5rem;margin-bottom:.5rem}
+.zone-name{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:500;margin-bottom:.2rem}
+.zone-price{font-size:.76rem;font-weight:300;color:var(--rose-deep)}
+.svc-list{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
+.svc-opt{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:1.2rem 1.5rem;cursor:pointer;transition:all .2s}
+.svc-opt:hover{border-color:var(--line2)}
+.svc-opt.sel{border-color:var(--rose);background:var(--blush2)}
+.svc-opt-name{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:500}
+.svc-opt-desc{font-size:.78rem;font-weight:300;color:var(--muted);margin-top:.15rem}
+.svc-price{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:500;color:var(--rose-deep)}
+.svc-dur{font-size:.66rem;color:var(--muted);text-align:right;margin-top:.1rem}
+.cal-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.5rem}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-month{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:500}
+.cal-nav{background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);width:32px;height:32px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cal-nav:hover{border-color:var(--rose);color:var(--rose)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dow{font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding:.3rem 0 .5rem}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:400;cursor:pointer;border-radius:8px;border:1px solid transparent;transition:all .2s}
+.cal-day:hover:not(.empty):not(.past){border-color:var(--rose);background:var(--blush2)}
+.cal-day.past,.cal-day.empty{color:var(--faint);cursor:default;pointer-events:none}
+.cal-day.sel{background:var(--rose);color:var(--white)}
+.cal-day.today{color:var(--rose-deep);font-weight:700}
+.slots-title{font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.slot{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.6rem;font-size:.8rem;font-weight:400;text-align:center;cursor:pointer;transition:all .2s}
+.slot:hover:not(.busy){border-color:var(--rose)}
+.slot.sel{background:var(--rose);color:var(--white);border-color:var(--rose)}
+.slot.busy{color:var(--faint);text-decoration:line-through;cursor:default;pointer-events:none}
+.confirm-box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm);padding:1.8rem;margin-bottom:1.5rem}
+.confirm-row{display:flex;justify-content:space-between;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.confirm-row:last-of-type{border-bottom:none}
+.confirm-label{color:var(--muted);font-size:.76rem;font-weight:400}
+.confirm-val{font-family:'Fraunces',serif;font-size:1rem;font-weight:500}
+.confirm-total{display:flex;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line2)}
+.confirm-total span:first-child{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose-deep);align-self:center}
+.confirm-total span:last-child{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500;color:var(--rose-deep)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-field{display:flex;flex-direction:column;gap:.4rem}
+.form-field label{font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.form-field input{background:var(--paper);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:.8rem 1rem;font-family:'Manrope',sans-serif;font-size:.9rem;font-weight:300;outline:none;transition:border-color .2s}
+.form-field input:focus{border-color:var(--rose)}
+.form-field.full{grid-column:1/-1}
+.form-note{font-size:.74rem;font-weight:300;color:var(--muted);line-height:1.7;margin-top:.5rem}
+.modal-footer{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;border-top:1px solid var(--line);background:var(--paper)}
+.success-screen{display:none;flex-direction:column;align-items:center;justify-content:center;padding:5rem 3rem;text-align:center}
+.success-screen.show{display:flex}
+.success-ring{width:70px;height:70px;border:2px solid var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:2rem}
+.success-ring svg{width:26px;height:26px;stroke:var(--rose)}
+.success-title{font-family:'Fraunces',serif;font-size:2rem;font-weight:500;margin-bottom:.8rem}
+.success-sub{font-size:.9rem;font-weight:300;color:var(--muted);line-height:1.85;max-width:420px}
+.success-actions{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap;justify-content:center}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1000px){
+  .nav-links,.header-tel{display:none}
+  .hamburger{display:flex}
+  .hero .wrap{grid-template-columns:1fr;gap:3rem;padding-top:3rem}
+  .hero-media{max-width:460px}
+  .trust .wrap{grid-template-columns:1fr 1fr;gap:1.6rem}
+  .about .wrap{grid-template-columns:1fr;gap:4rem}
+  .about-media{max-width:440px;margin-bottom:1rem}
+  .treat-row{grid-template-columns:1fr;gap:1.6rem}
+  .treat-row:nth-child(even) .treat-media{order:0}
+  .ba-top{grid-template-columns:1fr;gap:1.6rem}
+  .ba-grid{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .how-tech{grid-template-columns:1fr;gap:1.6rem}
+  .how-tech-stats{justify-content:flex-start}
+  .price-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .gcell.big{grid-column:span 2;grid-row:span 1}
+  .test-cols{columns:1}
+  .contact-grid{grid-template-columns:1fr}
+  .booking-inner{padding:3rem 1.6rem}
+  .booking-overlay{background:linear-gradient(180deg,rgba(42,30,35,.9),rgba(42,30,35,.78))}
   .footer-top{grid-template-columns:1fr 1fr}
-  .newsletter{padding:3rem 1.5rem}
-  .booking-inner{padding:3.5rem 1.5rem}
-  .booking-info-strip{gap:1.5rem}
-  .zone-grid{grid-template-columns:1fr 1fr}
   .cal-wrap{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
-  .modal-footer,.modal-step{padding:1.5rem}
-  .marquee-wrap{display:none}
-  .trust-strip{grid-template-columns:1fr 1fr}
-  .ts-item{border-right:none;border-bottom:1px solid var(--border)}
+  .modal-step,.modal-footer{padding:1.6rem}
+  .zone-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .section{padding:4.5rem 0}
+  .wrap{padding:0 1.3rem}
+  .trust .wrap{grid-template-columns:1fr}
+  .how-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+  .gcell.big,.gcell.wide{grid-column:span 1}
+  .hero-badge{left:0}
 }
 </style>
 </head>
 <body>
 
-<!-- LOADER -->
-<div id="loader">
-  <div class="loader-logo">Lumina<span style="color:var(--clay);font-style:italic">.</span></div>
-  <div class="loader-bar"><div class="loader-fill"></div></div>
-</div>
+<!-- TOPBAR -->
+<div class="topbar">✦ Consulta inicial gratuita, sem compromisso — <a onclick="openModal()">agende hoje</a> ✦</div>
 
-<!-- CURSOR -->
-<div id="cur"></div>
-<div id="ring"></div>
-
-<!-- PROMO BANNER -->
-<div class="promo">✦ Consulta inicial gratuita — sem compromisso — <a onclick="openModal()">agende agora</a> ✦</div>
-
-<!-- NAV -->
-<nav id="mainNav">
-  <a href="#" class="nav-logo">Lumina<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="#sobre">O Método</a></li>
-    <li><a href="#tratamentos">Tratamentos</a></li>
-    <li><a href="#antes-depois">Resultados</a></li>
-    <li><a href="#zonas">Preços</a></li>
-    <li><a href="#equipa">Equipa</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-  </ul>
-  <div class="nav-right">
-    <button class="nav-cta" onclick="openModal()">Marcar Consulta</button>
-    <button class="nav-hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+<!-- HEADER -->
+<header class="site-header" id="mainNav">
+  <div class="wrap header-inner">
+    <a href="#" class="brand">Lumina<span>.</span></a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#sobre">O Método</a></li>
+        <li><a href="#tratamentos">Tratamentos</a></li>
+        <li><a href="#antes-depois">Resultados</a></li>
+        <li><a href="#zonas">Preços</a></li>
+        <li><a href="#equipa">Equipa</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <a href="tel:+351213456789" class="header-tel">+351 213 456 789</a>
+      <button class="btn btn-primary" onclick="openModal()">Marcar Consulta</button>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
   </div>
-</nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre" onclick="toggleMenu()">O Método</a>
+    <a href="#tratamentos" onclick="toggleMenu()">Tratamentos</a>
+    <a href="#antes-depois" onclick="toggleMenu()">Resultados</a>
+    <a href="#zonas" onclick="toggleMenu()">Preços</a>
+    <a href="#equipa" onclick="toggleMenu()">Equipa</a>
+    <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+    <button class="btn btn-primary" onclick="toggleMenu();openModal()">Marcar Consulta</button>
+  </div>
+</header>
 
 <!-- HERO -->
 <section class="hero">
-  <img class="hero-img" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&auto=format&fit=crop&q=85" alt="Lumina Clínica">
-  <div class="hero-grain"></div>
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="hero-left">
-      <p class="hero-eyebrow">Chiado, Lisboa — Tecnologia Diodo 808nm</p>
+  <div class="wrap">
+    <div class="hero-text reveal">
+      <span class="eyebrow">Chiado, Lisboa · Laser Diodo 808nm</span>
       <h1 class="hero-h1">A pele que sempre<br>imaginou <em>ter.</em></h1>
+      <p class="hero-sub">Depilação a laser definitiva com tecnologia de última geração e um cuidado profundamente humano. Resultados que falam por si — desde a primeira sessão.</p>
       <div class="hero-btns">
-        <button class="btn-clay" onclick="openModal()">Consulta gratuita</button>
-        <a href="#tratamentos" class="btn-outline-w">Ver tratamentos</a>
+        <button class="btn btn-primary" onclick="openModal()">Consulta gratuita</button>
+        <a href="#tratamentos" class="btn btn-outline">Ver tratamentos</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-n">12.000+</div><div class="hstat-l">Tratamentos realizados</div></div>
+        <div><div class="hstat-n">4.9 ★</div><div class="hstat-l">540+ avaliações Google</div></div>
+        <div><div class="hstat-n">98%</div><div class="hstat-l">Taxa de satisfação</div></div>
       </div>
     </div>
-    <div class="hero-right">
-      <div class="hero-nums">
-        <div><div class="hnum-n">12.000+</div><div class="hnum-l">Tratamentos realizados</div></div>
-        <div><div class="hnum-n">4.9 ★</div><div class="hnum-l">540+ avaliações Google</div></div>
-        <div><div class="hnum-n">98%</div><div class="hnum-l">Taxa de satisfação</div></div>
+    <div class="hero-media reveal">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=900&auto=format&fit=crop&q=90" alt="Cliente Lumina com pele suave">
+      <span class="hero-chip">✦ DGS Certificada</span>
+      <div class="hero-badge">
+        <div>
+          <div class="hero-badge-stars">★★★★★</div>
+          <div class="hero-badge-n">4.9/5</div>
+        </div>
+        <div class="hero-badge-l">Avaliação média<br>de 540+ clientes</div>
       </div>
     </div>
   </div>
-  <div class="hero-scroll"><div class="hero-scroll-line"></div><div class="hero-scroll-text">scroll</div></div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track" id="marquee">
-    <div class="marquee-item"><span>✦</span> Laser Diodo 808nm</div>
-    <div class="marquee-item"><span>✦</span> Consulta inicial gratuita</div>
-    <div class="marquee-item"><span>✦</span> Resultados visíveis desde a 1ª sessão</div>
-    <div class="marquee-item"><span>✦</span> Todos os fotótipos (I–VI)</div>
-    <div class="marquee-item"><span>✦</span> Sem dor, com crioterapia</div>
-    <div class="marquee-item"><span>✦</span> DGS Certificada</div>
-    <div class="marquee-item"><span>✦</span> Chiado, Lisboa</div>
-    <div class="marquee-item"><span>✦</span> Laser Diodo 808nm</div>
-    <div class="marquee-item"><span>✦</span> Consulta inicial gratuita</div>
-    <div class="marquee-item"><span>✦</span> Resultados visíveis desde a 1ª sessão</div>
-    <div class="marquee-item"><span>✦</span> Todos os fotótipos (I–VI)</div>
-    <div class="marquee-item"><span>✦</span> Sem dor, com crioterapia</div>
-    <div class="marquee-item"><span>✦</span> DGS Certificada</div>
-    <div class="marquee-item"><span>✦</span> Chiado, Lisboa</div>
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-item"><div class="trust-ic">🔬</div><div><div class="trust-l">Tecnologia</div><div class="trust-v">Laser Diodo 808nm de última geração</div></div></div>
+    <div class="trust-item"><div class="trust-ic">🛡️</div><div><div class="trust-l">Certificação</div><div class="trust-v">DGS, SGS e ISO 9001</div></div></div>
+    <div class="trust-item"><div class="trust-ic">✦</div><div><div class="trust-l">Personalização</div><div class="trust-v">Protocolo adaptado ao seu fotótipo</div></div></div>
+    <div class="trust-item"><div class="trust-ic">📅</div><div><div class="trust-l">Marcação</div><div class="trust-v">Online 24h, sem esperas</div></div></div>
   </div>
-</div>
-
-<!-- TRUST STRIP -->
-<div class="trust-strip">
-  <div class="ts-item"><div class="ts-icon">🔬</div><div><div class="ts-label">Tecnologia</div><div class="ts-val">Laser Diodo 808nm de última geração</div></div></div>
-  <div class="ts-item"><div class="ts-icon">🛡</div><div><div class="ts-label">Certificação</div><div class="ts-val">DGS, SGS e ISO 9001</div></div></div>
-  <div class="ts-item"><div class="ts-icon">✦</div><div><div class="ts-label">Personalização</div><div class="ts-val">Protocolo adaptado ao seu fotótipo</div></div></div>
-  <div class="ts-item"><div class="ts-icon">📅</div><div><div class="ts-label">Marcação</div><div class="ts-val">Online 24h, sem esperas</div></div></div>
 </div>
 
 <!-- ABOUT -->
-<section class="about" id="sobre">
-  <div class="about-img-wrap">
-    <img class="about-img" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=900&auto=format&fit=crop&q=85" alt="Clínica Lumina">
-    <div class="about-img-caption">
-      <div class="about-img-caption-year">Lisboa · Chiado · desde 2015</div>
-      <div class="about-img-caption-text">Um espaço pensado para si.</div>
+<section class="about section" id="sobre">
+  <div class="wrap">
+    <div class="about-media reveal">
+      <img class="about-img-a" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop&q=90" alt="Espaço Lumina">
+      <img class="about-img-b" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&auto=format&fit=crop&q=90" alt="Detalhe da clínica">
+      <span class="about-tag">Desde 2015</span>
     </div>
-  </div>
-  <div class="about-text">
-    <p class="sec-tag fade-up">O nosso método</p>
-    <h2 class="sec-heading fade-up">Ciência ao serviço<br>da sua <em>confiança.</em></h2>
-    <div class="about-divider fade-up"></div>
-    <p class="about-body fade-up">Na Lumina, acreditamos que a depilação definitiva é um acto de liberdade. Desde 2015 que combinamos tecnologia de última geração com uma abordagem profundamente humana — criando resultados que falam por si.</p>
-    <p class="about-body fade-up">Cada protocolo é desenhado à medida do seu fotótipo, tipo de pelo e historial. Porque não existe uma fórmula universal — existe a que é certa para si.</p>
-    <div class="about-pillars fade-up">
-      <div class="pillar"><div class="pillar-title">Sem dor</div><div class="pillar-desc">Sistema de crioterapia integrado para máximo conforto durante a sessão.</div></div>
-      <div class="pillar"><div class="pillar-title">Todos os tons</div><div class="pillar-desc">Eficaz nos fotótipos I a VI, incluindo peles mais escuras.</div></div>
-      <div class="pillar"><div class="pillar-title">Resultados rápidos</div><div class="pillar-desc">Redução visível desde a primeira sessão. 90%+ de redução permanente.</div></div>
-      <div class="pillar"><div class="pillar-title">Seguimento total</div><div class="pillar-desc">Acompanhamento ao longo de todo o programa, com avaliações periódicas.</div></div>
-    </div>
-    <div class="cert-row fade-up">
-      <div class="cert">✓ DGS</div>
-      <div class="cert">✓ SGS</div>
-      <div class="cert">✓ ISO 9001</div>
-      <div class="cert">✓ Médica Responsável</div>
-      <div class="cert">✓ Formação Contínua</div>
-    </div>
-  </div>
-</section>
-
-<!-- TRATAMENTOS -->
-<section class="tratamentos" id="tratamentos">
-  <div class="trat-header fade-up">
-    <p class="sec-tag">Tratamentos</p>
-    <h2 class="sec-heading">Escolha o seu<br><em>programa</em></h2>
-  </div>
-  <div class="trat-grid">
-    <div class="tcard">
-      <div class="tcard-img-wrap">
-        <img class="tcard-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&auto=format&fit=crop&q=85" alt="Rosto">
-        <div class="tcard-overlay"></div>
-        <div class="tcard-cta-hover" onclick="openModal(0)">Marcar agora →</div>
+    <div class="about-text reveal">
+      <span class="eyebrow">O nosso método</span>
+      <h2 class="sec-head" style="margin-top:1.2rem">Ciência ao serviço<br>da sua <em>confiança.</em></h2>
+      <p class="about-body">Na Lumina, acreditamos que a depilação definitiva é um acto de liberdade. Desde 2015 que combinamos tecnologia de última geração com uma abordagem profundamente humana — criando resultados que falam por si. Cada protocolo é desenhado à medida do seu fotótipo, tipo de pelo e historial. Porque não existe uma fórmula universal — existe a que é certa para si.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-t">Sem dor</div><div class="pillar-d">Sistema de crioterapia integrado para máximo conforto durante a sessão.</div></div>
+        <div class="pillar"><div class="pillar-t">Todos os tons</div><div class="pillar-d">Eficaz nos fotótipos I a VI, incluindo peles mais escuras.</div></div>
+        <div class="pillar"><div class="pillar-t">Resultados rápidos</div><div class="pillar-d">Redução visível desde a primeira sessão. 90%+ permanente.</div></div>
+        <div class="pillar"><div class="pillar-t">Seguimento total</div><div class="pillar-d">Acompanhamento ao longo de todo o programa, com avaliações periódicas.</div></div>
       </div>
-      <div class="tcard-body">
-        <div class="tcard-num">01 — Rosto</div>
-        <div class="tcard-name">Depilação Facial</div>
-        <div class="tcard-desc">Do lábio superior ao pescoço completo. Laser calibrado para a pele mais sensível, resultado suave e discreto sem irritação.</div>
-        <div class="tcard-footer"><div><div class="tcard-price">A partir de €45</div><div class="tcard-dur">30 min · 6–8 sessões</div></div><span style="color:var(--clay)">→</span></div>
-      </div>
-    </div>
-    <div class="tcard">
-      <div class="tcard-img-wrap">
-        <img class="tcard-img" src="https://images.unsplash.com/photo-1518459031867-a89b944bffe4?w=700&auto=format&fit=crop&q=85" alt="Corpo">
-        <div class="tcard-overlay"></div>
-        <div class="tcard-cta-hover" onclick="openModal(1)">Marcar agora →</div>
-      </div>
-      <div class="tcard-body">
-        <div class="tcard-num">02 — Corpo</div>
-        <div class="tcard-name">Depilação Corporal</div>
-        <div class="tcard-desc">Axilas, virilhas, pernas, braços e abdómen. Programas modulares ou corpo completo com preço de pacote.</div>
-        <div class="tcard-footer"><div><div class="tcard-price">A partir de €55</div><div class="tcard-dur">45–90 min · 6–8 sessões</div></div><span style="color:var(--clay)">→</span></div>
-      </div>
-    </div>
-    <div class="tcard">
-      <div class="tcard-img-wrap">
-        <img class="tcard-img" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&auto=format&fit=crop&q=85" alt="Total">
-        <div class="tcard-overlay"></div>
-        <div class="tcard-cta-hover" onclick="openModal(2)">Marcar agora →</div>
-      </div>
-      <div class="tcard-body">
-        <div class="tcard-num">03 — Total</div>
-        <div class="tcard-name">Pacote Corpo Total</div>
-        <div class="tcard-desc">O programa definitivo. Todas as zonas, 12 meses de acompanhamento e manutenção anual incluída.</div>
-        <div class="tcard-footer"><div><div class="tcard-price">A partir de €490</div><div class="tcard-dur">12 meses · Manutenção incl.</div></div><span style="color:var(--clay)">→</span></div>
+      <div class="certs">
+        <span class="cert">✓ DGS</span>
+        <span class="cert">✓ SGS</span>
+        <span class="cert">✓ ISO 9001</span>
+        <span class="cert">✓ Médica Responsável</span>
+        <span class="cert">✓ Formação Contínua</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BEFORE / AFTER (comparador interactivo) -->
-<section class="before-after" id="antes-depois">
-  <div class="ba-header">
-    <div class="ba-title">
-      <p class="sec-tag">Resultados reais</p>
-      <h2 class="sec-heading">Antes <em>&</em> depois</h2>
+<!-- TREATMENTS -->
+<section class="treatments section" id="tratamentos">
+  <div class="wrap">
+    <div class="sec-top reveal">
+      <span class="eyebrow">Tratamentos</span>
+      <h2 class="sec-head">Escolha o seu <em>programa</em></h2>
     </div>
-    <p class="ba-note">Fotografias de clientes reais da Lumina, com consentimento expresso. Deslize sobre cada imagem para comparar o resultado antes e depois do protocolo completo.</p>
+
+    <div class="treat-row reveal">
+      <div class="treat-media"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&auto=format&fit=crop&q=90" alt="Depilação facial"></div>
+      <div class="treat-body">
+        <div class="treat-num">01 — Rosto</div>
+        <div class="treat-name">Depilação Facial</div>
+        <p class="treat-desc">Do lábio superior ao pescoço completo. Laser calibrado para a pele mais sensível, resultado suave e discreto sem irritação.</p>
+        <div class="treat-meta"><span class="treat-price">A partir de €45</span><span class="treat-dur">30 min · 6–8 sessões</span></div>
+        <button class="btn btn-outline" onclick="openModal(0)">Marcar agora →</button>
+      </div>
+    </div>
+
+    <div class="treat-row reveal">
+      <div class="treat-media"><img src="https://images.unsplash.com/photo-1518459031867-a89b944bffe4?w=800&auto=format&fit=crop&q=90" alt="Depilação corporal"></div>
+      <div class="treat-body">
+        <div class="treat-num">02 — Corpo</div>
+        <div class="treat-name">Depilação Corporal</div>
+        <p class="treat-desc">Axilas, virilhas, pernas, braços e abdómen. Programas modulares ou corpo completo com preço de pacote.</p>
+        <div class="treat-meta"><span class="treat-price">A partir de €55</span><span class="treat-dur">45–90 min · 6–8 sessões</span></div>
+        <button class="btn btn-outline" onclick="openModal(1)">Marcar agora →</button>
+      </div>
+    </div>
+
+    <div class="treat-row reveal">
+      <div class="treat-media"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800&auto=format&fit=crop&q=90" alt="Pacote corpo total"></div>
+      <div class="treat-body">
+        <div class="treat-num">03 — Total</div>
+        <div class="treat-name">Pacote Corpo Total</div>
+        <p class="treat-desc">O programa definitivo. Todas as zonas, 12 meses de acompanhamento e manutenção anual incluída.</p>
+        <div class="treat-meta"><span class="treat-price">A partir de €490</span><span class="treat-dur">12 meses · Manutenção incl.</span></div>
+        <button class="btn btn-outline" onclick="openModal(2)">Marcar agora →</button>
+      </div>
+    </div>
   </div>
-  <div class="ba-grid">
-    <div class="ba-card">
-      <div class="ba-slider" id="ba0">
-        <img class="ba-before" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&auto=format&fit=crop&q=80" alt="antes">
-        <img class="ba-after" id="baa0" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&auto=format&fit=crop&q=80" alt="depois">
-        <div class="ba-labels"><span class="ba-label">Antes</span><span class="ba-label">Depois</span></div>
-        <div class="ba-handle-icon" id="bah0">⇔</div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="before-after section" id="antes-depois">
+  <div class="wrap">
+    <div class="ba-top reveal">
+      <div>
+        <span class="eyebrow">Resultados reais</span>
+        <h2 class="sec-head" style="margin-top:1.2rem">Antes <em>&</em> depois</h2>
       </div>
-      <div class="ba-info"><div class="ba-zone">Pernas completas</div><div class="ba-sessions">8 sessões · 10 meses</div></div>
+      <p class="ba-note">Fotografias de clientes reais da Lumina, com consentimento expresso. Deslize sobre cada imagem para comparar o resultado antes e depois do protocolo completo.</p>
     </div>
-    <div class="ba-card">
-      <div class="ba-slider" id="ba1">
-        <img class="ba-before" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=80" alt="antes">
-        <img class="ba-after" id="baa1" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&auto=format&fit=crop&q=80" alt="depois">
-        <div class="ba-labels"><span class="ba-label">Antes</span><span class="ba-label">Depois</span></div>
-        <div class="ba-handle-icon" id="bah1">⇔</div>
+    <div class="ba-grid reveal">
+      <div class="ba-card">
+        <div class="ba-slider" id="ba0">
+          <img class="ba-before" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=500&auto=format&fit=crop&q=85" alt="antes">
+          <img class="ba-after" id="baa0" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&auto=format&fit=crop&q=85" alt="depois">
+          <div class="ba-labels"><span class="ba-label">Antes</span><span class="ba-label">Depois</span></div>
+          <div class="ba-handle-icon" id="bah0">⇔</div>
+        </div>
+        <div class="ba-info"><div class="ba-zone">Pernas completas</div><div class="ba-sessions">8 sessões · 10 meses</div></div>
       </div>
-      <div class="ba-info"><div class="ba-zone">Rosto completo</div><div class="ba-sessions">6 sessões · 8 meses</div></div>
-    </div>
-    <div class="ba-card">
-      <div class="ba-slider" id="ba2">
-        <img class="ba-before" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&auto=format&fit=crop&q=80" alt="antes">
-        <img class="ba-after" id="baa2" src="https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=500&auto=format&fit=crop&q=80" alt="depois">
-        <div class="ba-labels"><span class="ba-label">Antes</span><span class="ba-label">Depois</span></div>
-        <div class="ba-handle-icon" id="bah2">⇔</div>
+      <div class="ba-card">
+        <div class="ba-slider" id="ba1">
+          <img class="ba-before" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&auto=format&fit=crop&q=85" alt="antes">
+          <img class="ba-after" id="baa1" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&auto=format&fit=crop&q=85" alt="depois">
+          <div class="ba-labels"><span class="ba-label">Antes</span><span class="ba-label">Depois</span></div>
+          <div class="ba-handle-icon" id="bah1">⇔</div>
+        </div>
+        <div class="ba-info"><div class="ba-zone">Rosto completo</div><div class="ba-sessions">6 sessões · 8 meses</div></div>
       </div>
-      <div class="ba-info"><div class="ba-zone">Axilas & virilha</div><div class="ba-sessions">6 sessões · 7 meses</div></div>
+      <div class="ba-card">
+        <div class="ba-slider" id="ba2">
+          <img class="ba-before" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=500&auto=format&fit=crop&q=85" alt="antes">
+          <img class="ba-after" id="baa2" src="https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=500&auto=format&fit=crop&q=85" alt="depois">
+          <div class="ba-labels"><span class="ba-label">Antes</span><span class="ba-label">Depois</span></div>
+          <div class="ba-handle-icon" id="bah2">⇔</div>
+        </div>
+        <div class="ba-info"><div class="ba-zone">Axilas & virilha</div><div class="ba-sessions">6 sessões · 7 meses</div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="how" id="como-funciona">
-  <div class="how-inner">
-    <div class="how-sticky fade-up">
-      <p class="sec-tag">O processo</p>
-      <h2 class="sec-heading">Como funciona<br><em>na prática</em></h2>
-      <div class="how-tech-box">
+<section class="how section" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-top reveal" style="max-width:620px;margin-bottom:0">
+      <span class="eyebrow">O processo</span>
+      <h2 class="sec-head">Como funciona <em>na prática</em></h2>
+    </div>
+    <div class="how-grid reveal">
+      <div class="how-step"><div class="how-n">01</div><div class="how-t">Consulta inicial gratuita</div><div class="how-d">Análise do fotótipo, tipo de pelo e historial clínico. A Dra. Ana Silva desenha o seu protocolo personalizado, sem compromisso.</div></div>
+      <div class="how-step"><div class="how-n">02</div><div class="how-t">Protocolo personalizado</div><div class="how-d">Definimos os parâmetros exactos do laser — fluência, frequência e tempo de impulso — adaptados à sua pele e cor de pelo.</div></div>
+      <div class="how-step"><div class="how-n">03</div><div class="how-t">Sessões regulares</div><div class="how-d">Entre 6 a 8 sessões, espaçadas de 4 a 8 semanas. Cada sessão é rápida e confortável graças à crioterapia integrada.</div></div>
+      <div class="how-step"><div class="how-n">04</div><div class="how-t">Acompanhamento contínuo</div><div class="how-d">Avaliação do progresso entre sessões. Ajustamos o protocolo conforme a resposta da sua pele.</div></div>
+      <div class="how-step"><div class="how-n">05</div><div class="how-t">Resultado definitivo</div><div class="how-d">Redução permanente superior a 90%. Manutenção anual incluída nos pacotes completos.</div></div>
+    </div>
+    <div class="how-tech reveal">
+      <div>
         <div class="how-tech-label">Tecnologia utilizada</div>
         <div class="how-tech-name">Laser Diodo 808nm</div>
-        <div class="how-tech-desc">O padrão de ouro na depilação definitiva. Penetra selectivamente no folículo piloso sem afectar os tecidos envolventes — seguro, eficaz e confortável.</div>
-        <div class="how-tech-stat">
-          <div class="how-tech-stat-item"><div class="how-tech-stat-n">90%+</div><div class="how-tech-stat-l">Redução</div></div>
-          <div class="how-tech-stat-item"><div class="how-tech-stat-n">I–VI</div><div class="how-tech-stat-l">Fotótipos</div></div>
-          <div class="how-tech-stat-item"><div class="how-tech-stat-n">808</div><div class="how-tech-stat-l">Nanómetros</div></div>
+        <p class="how-tech-desc">O padrão de ouro na depilação definitiva. Penetra selectivamente no folículo piloso sem afectar os tecidos envolventes — seguro, eficaz e confortável.</p>
+      </div>
+      <div class="how-tech-stats">
+        <div><div class="htn">90%+</div><div class="htl">Redução</div></div>
+        <div><div class="htn">I–VI</div><div class="htl">Fotótipos</div></div>
+        <div><div class="htn">808</div><div class="htl">Nanómetros</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="prices section" id="zonas">
+  <div class="wrap">
+    <div class="sec-top reveal" style="max-width:620px">
+      <span class="eyebrow">Zonas & Preços</span>
+      <h2 class="sec-head">Transparência em cada <em>detalhe</em></h2>
+    </div>
+    <div class="price-grid reveal">
+      <div class="price-card">
+        <div class="pc-top"><span class="pc-ic">💋</span><span class="pc-badge">Mais pedido</span></div>
+        <div class="pc-name">Buço / Lábio superior</div>
+        <p class="pc-desc">Zona sensível, resultado discreto e natural.</p>
+        <div class="pc-metrow"><span>⏱ 20 min</span><span>✦ 6–8 sessões</span></div>
+        <div class="pc-price">€45</div>
+        <div class="pc-pack">Pack 6× por €230</div>
+        <button class="btn btn-outline pc-btn" onclick="openModal()">Marcar</button>
+      </div>
+      <div class="price-card">
+        <div class="pc-top"><span class="pc-ic">💪</span></div>
+        <div class="pc-name">Axilas</div>
+        <p class="pc-desc">Resultado visível desde a primeira sessão.</p>
+        <div class="pc-metrow"><span>⏱ 25 min</span><span>✦ 6–8 sessões</span></div>
+        <div class="pc-price">€55</div>
+        <div class="pc-pack">Pack 6× por €280</div>
+        <button class="btn btn-outline pc-btn" onclick="openModal()">Marcar</button>
+      </div>
+      <div class="price-card">
+        <div class="pc-top"><span class="pc-ic">🦵</span><span class="pc-badge">Popular</span></div>
+        <div class="pc-name">Pernas completas</div>
+        <p class="pc-desc">Incluindo joelhos, para um resultado uniforme.</p>
+        <div class="pc-metrow"><span>⏱ 60 min</span><span>✦ 6–8 sessões</span></div>
+        <div class="pc-price">€95</div>
+        <div class="pc-pack">Pack 6× por €485</div>
+        <button class="btn btn-outline pc-btn" onclick="openModal()">Marcar</button>
+      </div>
+      <div class="price-card">
+        <div class="pc-top"><span class="pc-ic">👙</span></div>
+        <div class="pc-name">Virilha completa</div>
+        <p class="pc-desc">Máximo conforto e total privacidade.</p>
+        <div class="pc-metrow"><span>⏱ 30 min</span><span>✦ 6–8 sessões</span></div>
+        <div class="pc-price">€75</div>
+        <div class="pc-pack">Pack 6× por €385</div>
+        <button class="btn btn-outline pc-btn" onclick="openModal()">Marcar</button>
+      </div>
+      <div class="price-card">
+        <div class="pc-top"><span class="pc-ic">🫱</span></div>
+        <div class="pc-name">Braços completos</div>
+        <p class="pc-desc">Do pulso ao ombro, resultado suave.</p>
+        <div class="pc-metrow"><span>⏱ 45 min</span><span>✦ 6–8 sessões</span></div>
+        <div class="pc-price">€80</div>
+        <div class="pc-pack">Pack 6× por €410</div>
+        <button class="btn btn-outline pc-btn" onclick="openModal()">Marcar</button>
+      </div>
+      <div class="price-card featured">
+        <div class="pc-top"><span class="pc-ic">🌟</span><span class="pc-badge">Melhor valor</span></div>
+        <div class="pc-name">Corpo Completo</div>
+        <p class="pc-desc">Todas as zonas — o melhor custo-benefício, com manutenção anual incluída.</p>
+        <div class="pc-metrow"><span>⏱ 2h</span><span>✦ 8 sessões</span></div>
+        <div class="pc-price">€490</div>
+        <div class="pc-pack">Pack 8 sessões completo</div>
+        <button class="btn btn-outline pc-btn" onclick="openModal()">Marcar</button>
+      </div>
+    </div>
+    <p class="prices-note">Preços válidos para 2025. Consulta inicial gratuita e sem compromisso. Possibilidade de pagamento em prestações. Desconto de 15% na 1ª sessão para novas clientes com o código <strong>LUMINA15</strong>.</p>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team section" id="equipa">
+  <div class="wrap">
+    <div class="sec-top reveal" style="max-width:620px">
+      <span class="eyebrow">A equipa</span>
+      <h2 class="sec-head">As mãos por trás dos <em>resultados</em></h2>
+      <p class="lead" style="margin-top:1rem">Especialistas certificadas, com formação contínua em dermatologia e laserterapia. Cada cliente tem uma técnica dedicada ao longo de todo o programa.</p>
+    </div>
+    <div class="team-grid reveal">
+      <div class="tcard">
+        <img class="tcard-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&auto=format&fit=crop&q=90&crop=faces,top" alt="Dra. Ana Silva">
+        <div class="tcard-body">
+          <div class="tcard-name">Dra. Ana Silva</div>
+          <div class="tcard-role">Directora Clínica & Médica Responsável</div>
+          <p class="tcard-bio">Médica especialista com formação em Paris e 10+ anos de experiência clínica. Responsável pelo protocolo de cada cliente e pela qualidade de todos os tratamentos.</p>
+          <div class="tcard-badges"><span class="tcard-badge">Dermatologia</span><span class="tcard-badge">Laserterapia</span><span class="tcard-badge">Paris</span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <img class="tcard-photo" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&auto=format&fit=crop&q=90&crop=faces,top" alt="Mariana Costa">
+        <div class="tcard-body">
+          <div class="tcard-name">Mariana Costa</div>
+          <div class="tcard-role">Técnica Sénior de Laser</div>
+          <p class="tcard-bio">4.000+ sessões realizadas com zero incidentes. Especialista em tratamentos para pele sensível e fotótipos escuros. Reconhecida pela calma e precisão.</p>
+          <div class="tcard-badges"><span class="tcard-badge">Fotótipos I–VI</span><span class="tcard-badge">Pele sensível</span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <img class="tcard-photo" src="https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&auto=format&fit=crop&q=90&crop=faces,top" alt="Sofia Mendes">
+        <div class="tcard-body">
+          <div class="tcard-name">Sofia Mendes</div>
+          <div class="tcard-role">Técnica de Laser & Consultora</div>
+          <p class="tcard-bio">Formada em estética avançada com especialização em laserterapia. Conhecida por pôr as clientes completamente à vontade desde a primeira consulta.</p>
+          <div class="tcard-badges"><span class="tcard-badge">Corpo completo</span><span class="tcard-badge">Rosto</span></div>
         </div>
       </div>
     </div>
-    <div class="how-steps-list fade-up">
-      <div class="how-step"><div class="how-step-n">01</div><div><div class="how-step-title">Consulta inicial gratuita</div><div class="how-step-desc">Análise do fotótipo, tipo de pelo e historial clínico. A Dra. Ana Silva desenha o seu protocolo personalizado, sem qualquer compromisso de compra.</div></div></div>
-      <div class="how-step"><div class="how-step-n">02</div><div><div class="how-step-title">Protocolo personalizado</div><div class="how-step-desc">Definimos os parâmetros exactos do laser — fluência, frequência e tempo de impulso — adaptados ao seu tipo de pele e cor de pelo para máxima eficácia e segurança.</div></div></div>
-      <div class="how-step"><div class="how-step-n">03</div><div><div class="how-step-title">Sessões regulares</div><div class="how-step-desc">Entre 6 a 8 sessões, espaçadas de 4 a 8 semanas para respeitar o ciclo de crescimento capilar. Cada sessão é rápida e confortável graças ao sistema de crioterapia integrado.</div></div></div>
-      <div class="how-step"><div class="how-step-n">04</div><div><div class="how-step-title">Acompanhamento contínuo</div><div class="how-step-desc">Avaliação do progresso entre sessões. Ajustamos o protocolo conforme a resposta da sua pele para garantir os melhores resultados possíveis.</div></div></div>
-      <div class="how-step"><div class="how-step-n">05</div><div><div class="how-step-title">Resultado definitivo</div><div class="how-step-desc">Redução permanente superior a 90%. Manutenção anual incluída nos pacotes completos. O resultado que sempre quis, finalmente definitivo.</div></div></div>
-    </div>
   </div>
 </section>
 
-<!-- ZONAS & PREÇOS — tabela -->
-<section class="zonas" id="zonas">
-  <div class="fade-up">
-    <p class="sec-tag">Zonas & Preços</p>
-    <h2 class="sec-heading">Transparência<br>em cada <em>detalhe</em></h2>
-  </div>
-  <table class="zonas-table fade-up">
-    <thead>
-      <tr>
-        <th>Zona</th>
-        <th>Duração</th>
-        <th>Sessões</th>
-        <th style="text-align:center">Destaque</th>
-        <th>Sessão</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><div class="zt-zone"><span class="zt-icon">💋</span><div><div class="zt-name">Buço / Lábio superior</div><div class="zt-desc">Zona sensível, resultado discreto</div></div></div></td><td>20 min</td><td>6–8</td><td style="text-align:center"><span class="zt-badge">Mais pedido</span></td><td><div class="zt-price">€45</div><div class="zt-pack">Pack 6× €230</div></td><td><button class="zt-cta" onclick="openModal()">Marcar</button></td></tr>
-      <tr><td><div class="zt-zone"><span class="zt-icon">💪</span><div><div class="zt-name">Axilas</div><div class="zt-desc">Resultado visível desde a 1ª sessão</div></div></div></td><td>25 min</td><td>6–8</td><td></td><td><div class="zt-price">€55</div><div class="zt-pack">Pack 6× €280</div></td><td><button class="zt-cta" onclick="openModal()">Marcar</button></td></tr>
-      <tr><td><div class="zt-zone"><span class="zt-icon">🦵</span><div><div class="zt-name">Pernas completas</div><div class="zt-desc">Incluindo joelhos</div></div></div></td><td>60 min</td><td>6–8</td><td style="text-align:center"><span class="zt-badge">Popular</span></td><td><div class="zt-price">€95</div><div class="zt-pack">Pack 6× €485</div></td><td><button class="zt-cta" onclick="openModal()">Marcar</button></td></tr>
-      <tr><td><div class="zt-zone"><span class="zt-icon">👙</span><div><div class="zt-name">Virilha completa</div><div class="zt-desc">Máximo conforto e privacidade</div></div></div></td><td>30 min</td><td>6–8</td><td></td><td><div class="zt-price">€75</div><div class="zt-pack">Pack 6× €385</div></td><td><button class="zt-cta" onclick="openModal()">Marcar</button></td></tr>
-      <tr><td><div class="zt-zone"><span class="zt-icon">🫱</span><div><div class="zt-name">Braços completos</div><div class="zt-desc">Do pulso ao ombro</div></div></div></td><td>45 min</td><td>6–8</td><td></td><td><div class="zt-price">€80</div><div class="zt-pack">Pack 6× €410</div></td><td><button class="zt-cta" onclick="openModal()">Marcar</button></td></tr>
-      <tr><td><div class="zt-zone"><span class="zt-icon">🫦</span><div><div class="zt-name">Rosto completo</div><div class="zt-desc">Buço, queixo, patilhas e pescoço</div></div></div></td><td>40 min</td><td>6–8</td><td></td><td><div class="zt-price">€85</div><div class="zt-pack">Pack 6× €435</div></td><td><button class="zt-cta" onclick="openModal()">Marcar</button></td></tr>
-      <tr><td><div class="zt-zone"><span class="zt-icon">✨</span><div><div class="zt-name">Abdómen & Costas</div><div class="zt-desc">Zona abdominal, lombar e costas</div></div></div></td><td>55 min</td><td>6–8</td><td></td><td><div class="zt-price">€90</div><div class="zt-pack">Pack 6× €460</div></td><td><button class="zt-cta" onclick="openModal()">Marcar</button></td></tr>
-      <tr style="background:rgba(191,160,122,.06)"><td><div class="zt-zone"><span class="zt-icon">🌟</span><div><div class="zt-name">Corpo Completo</div><div class="zt-desc">Todas as zonas — melhor custo-benefício</div></div></div></td><td>2h</td><td>8</td><td style="text-align:center"><span class="zt-badge" style="background:rgba(191,160,122,.25)">Melhor valor</span></td><td><div class="zt-price" style="color:var(--clay2)">€490</div><div class="zt-pack">Pack 8 sessões</div></td><td><button class="zt-cta" onclick="openModal()" style="border-color:var(--clay);color:var(--clay)">Marcar</button></td></tr>
-    </tbody>
-  </table>
-  <p class="zonas-note">Preços válidos para 2025. Consulta inicial gratuita e sem compromisso. Possibilidade de pagamento em prestações. Desconto de 15% na 1ª sessão para novas clientes com código <strong>LUMINA15</strong>.</p>
-  <div class="zonas-cta">
-    <button class="btn-dark" onclick="openModal()">Consulta gratuita</button>
-    <span style="font-size:.78rem;font-weight:300;color:var(--muted)">ou ligue +351 213 456 789</span>
-  </div>
-</section>
-
-<!-- EQUIPA -->
-<section class="equipa" id="equipa">
-  <div class="equipa-header fade-up">
-    <div>
-      <p class="sec-tag">A equipa</p>
-      <h2 class="sec-heading">As mãos por trás<br>dos <em>resultados</em></h2>
-    </div>
-    <p class="equipa-sub">Especialistas certificadas, com formação contínua em dermatologia e laserterapia. Cada cliente tem uma técnica dedicada ao longo de todo o programa.</p>
-  </div>
-  <div class="equipa-grid">
-    <div class="ecard">
-      <div class="ecard-photo-wrap"><img class="ecard-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&auto=format&fit=crop&q=85&crop=faces,top" alt="Dra. Ana Silva"></div>
-      <div class="ecard-info">
-        <div class="ecard-name">Dra. Ana Silva</div>
-        <div class="ecard-role">Directora Clínica & Médica Responsável</div>
-        <div class="ecard-badges"><span class="ecard-badge">Dermatologia</span><span class="ecard-badge">Laserterapia</span><span class="ecard-badge">Paris</span></div>
-        <p class="ecard-bio">Médica especialista com formação em Paris e 10+ anos de experiência clínica. Responsável pelo protocolo de cada cliente e pela qualidade de todos os tratamentos.</p>
+<!-- GALLERY -->
+<section class="gallery section">
+  <div class="wrap">
+    <div class="sec-top reveal" style="max-width:620px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;max-width:100%">
+      <div>
+        <span class="eyebrow">Galeria</span>
+        <h2 class="sec-head">O nosso <em>espaço</em></h2>
       </div>
+      <p class="lead" style="margin:0">Chiado, Lisboa — 2.º andar</p>
     </div>
-    <div class="ecard">
-      <div class="ecard-photo-wrap"><img class="ecard-photo" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&auto=format&fit=crop&q=85&crop=faces,top" alt="Mariana Costa"></div>
-      <div class="ecard-info">
-        <div class="ecard-name">Mariana Costa</div>
-        <div class="ecard-role">Técnica Sénior de Laser</div>
-        <div class="ecard-badges"><span class="ecard-badge">Fotótipos I–VI</span><span class="ecard-badge">Pele sensível</span></div>
-        <p class="ecard-bio">4.000+ sessões realizadas com zero incidentes. Especialista em tratamentos para pele sensível e fotótipos escuros. Reconhecida pela calma e precisão.</p>
-      </div>
-    </div>
-    <div class="ecard">
-      <div class="ecard-photo-wrap"><img class="ecard-photo" src="https://images.unsplash.com/photo-1614608682850-e0d6ed316d47?w=600&auto=format&fit=crop&q=85&crop=faces,top" alt="Sofia Mendes"></div>
-      <div class="ecard-info">
-        <div class="ecard-name">Sofia Mendes</div>
-        <div class="ecard-role">Técnica de Laser & Consultora</div>
-        <div class="ecard-badges"><span class="ecard-badge">Corpo completo</span><span class="ecard-badge">Rosto</span></div>
-        <p class="ecard-bio">Formada em estética avançada com especialização em laserterapia. Conhecida por pôr as clientes completamente à vontade desde a primeira consulta.</p>
-      </div>
+    <div class="gal-grid reveal">
+      <div class="gcell big"><img src="https://images.unsplash.com/photo-1607008829749-c0f284a49fc4?w=900&auto=format&fit=crop&q=90" alt="Recepção"><span class="gcap">Recepção</span></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=600&auto=format&fit=crop&q=90" alt="Cabine"><span class="gcap">Cabine</span></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&auto=format&fit=crop&q=90" alt="Equipamento"><span class="gcap">Equipamento</span></div>
+      <div class="gcell wide"><img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=800&auto=format&fit=crop&q=90" alt="Detalhes"><span class="gcap">Detalhes</span></div>
+      <div class="gcell"><img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=600&auto=format&fit=crop&q=90" alt="Espaço"><span class="gcap">Espaço</span></div>
     </div>
   </div>
 </section>
 
-<!-- GALERIA -->
-<section class="galeria-section">
-  <div class="galeria-header fade-up">
-    <div>
-      <p class="sec-tag">Galeria</p>
-      <h2 class="sec-heading">O nosso <em>espaço</em></h2>
+<!-- TESTIMONIALS -->
+<section class="testimonials section" id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-top reveal" style="max-width:620px">
+      <span class="eyebrow">Avaliações</span>
+      <h2 class="sec-head">O que dizem as nossas <em>clientes</em></h2>
     </div>
-    <p class="galeria-note">Chiado, Lisboa — 2.º andar</p>
-  </div>
-  <div class="galeria-grid">
-    <div class="gcell tall"><img src="https://images.unsplash.com/photo-1607008829749-c0f284a49fc4?w=900&auto=format&fit=crop&q=85" alt="Recepção"><span class="gcap">Recepção</span></div>
-    <div class="gcell"><img src="https://images.unsplash.com/photo-1552693673-1bf958298935?w=700&auto=format&fit=crop&q=85" alt="Cabine"><span class="gcap">Cabine</span></div>
-    <div class="gcell"><img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=700&auto=format&fit=crop&q=85" alt="Equipamento"><span class="gcap">Equipamento</span></div>
-    <div class="gcell"><img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=700&auto=format&fit=crop&q=85" alt="Detalhes"><span class="gcap">Detalhes</span></div>
-    <div class="gcell"><img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?w=700&auto=format&fit=crop&q=85" alt="Espaço"><span class="gcap">Espaço</span></div>
-  </div>
-</section>
-
-<!-- TESTEMUNHOS — horizontal drag scroll -->
-<section class="testemunhos" id="avaliacoes">
-  <div class="test-header fade-up">
-    <p class="sec-tag">Avaliações</p>
-    <h2 class="sec-heading">O que dizem as nossas <em>clientes</em></h2>
-  </div>
-  <div class="test-scroll" id="testScroll">
-    <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Fui com muitas dúvidas e saí completamente convencida. A Dra. Ana explicou tudo ao pormenor na consulta inicial, sem pressas. Os resultados ao fim de 4 sessões são simplesmente incríveis."</p><div class="titem-bottom"><div><div class="titem-author">Beatriz M.</div><div class="titem-since">Cliente desde 2022 · ⭐ Google</div></div></div></div>
-    <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Tenho pele sensível e nunca tinha conseguido fazer depilação sem irritação. Na Lumina foi completamente diferente — zero desconforto, zero reacção. Milagre."</p><div class="titem-bottom"><div><div class="titem-author">Inês R.</div><div class="titem-since">Cliente desde 2021 · ⭐ Google</div></div></div></div>
-    <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Fiz o pacote corpo completo e foi o melhor investimento do ano. A Mariana é excepcional — profissional, atenta e muito tranquilizadora."</p><div class="titem-bottom"><div><div class="titem-author">Carolina S.</div><div class="titem-since">Cliente desde 2023 · ⭐ Google</div></div></div></div>
-    <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Clínica impecável, equipa extraordinária. A consulta inicial foi gratuita e sem qualquer pressão. Comecei pelo rosto e depois expandi para o corpo."</p><div class="titem-bottom"><div><div class="titem-author">Marta F.</div><div class="titem-since">Cliente desde 2020 · ⭐ Google</div></div></div></div>
-    <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Tenho tom de pele mais escuro e sempre me disseram que o laser era mais complicado. Na Lumina adaptaram o protocolo e o resultado foi perfeito."</p><div class="titem-bottom"><div><div class="titem-author">Ana L.</div><div class="titem-since">Cliente desde 2023 · ⭐ Google</div></div></div></div>
-    <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Cada sessão é quase um momento de relaxamento. A clínica tem uma energia muito calma e acolhedora. Que sítio especial — e que resultados."</p><div class="titem-bottom"><div><div class="titem-author">Joana P.</div><div class="titem-since">Cliente desde 2022 · ⭐ Google</div></div></div></div>
-    <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Já indiquei a Lumina a pelo menos dez amigas. Todas ficaram encantadas. É raro encontrar uma clínica onde a qualidade técnica e o atendimento são ambos excelentes."</p><div class="titem-bottom"><div><div class="titem-author">Filipa C.</div><div class="titem-since">Cliente desde 2021 · ⭐ Google</div></div></div></div>
-  </div>
-  <div class="test-nav">
-    <button class="test-btn" onclick="scrollTests(-1)">←</button>
-    <button class="test-btn" onclick="scrollTests(1)">→</button>
+    <div class="test-cols reveal">
+      <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Fui com muitas dúvidas e saí completamente convencida. A Dra. Ana explicou tudo ao pormenor na consulta inicial, sem pressas. Os resultados ao fim de 4 sessões são simplesmente incríveis."</p><div class="titem-author">Beatriz M.</div><div class="titem-since">Cliente desde 2022 · ⭐ Google</div></div>
+      <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Tenho pele sensível e nunca tinha conseguido fazer depilação sem irritação. Na Lumina foi completamente diferente — zero desconforto, zero reacção. Milagre."</p><div class="titem-author">Inês R.</div><div class="titem-since">Cliente desde 2021 · ⭐ Google</div></div>
+      <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Fiz o pacote corpo completo e foi o melhor investimento do ano. A Mariana é excepcional — profissional, atenta e muito tranquilizadora."</p><div class="titem-author">Carolina S.</div><div class="titem-since">Cliente desde 2023 · ⭐ Google</div></div>
+      <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Clínica impecável, equipa extraordinária. A consulta inicial foi gratuita e sem qualquer pressão. Comecei pelo rosto e depois expandi para o corpo."</p><div class="titem-author">Marta F.</div><div class="titem-since">Cliente desde 2020 · ⭐ Google</div></div>
+      <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Tenho tom de pele mais escuro e sempre me disseram que o laser era mais complicado. Na Lumina adaptaram o protocolo e o resultado foi perfeito."</p><div class="titem-author">Ana L.</div><div class="titem-since">Cliente desde 2023 · ⭐ Google</div></div>
+      <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Cada sessão é quase um momento de relaxamento. A clínica tem uma energia muito calma e acolhedora. Que sítio especial — e que resultados."</p><div class="titem-author">Joana P.</div><div class="titem-since">Cliente desde 2022 · ⭐ Google</div></div>
+      <div class="titem"><div class="titem-stars"><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div><div class="tstar"></div></div><p class="titem-quote">"Já indiquei a Lumina a pelo menos dez amigas. Todas ficaram encantadas. É raro encontrar uma clínica onde a qualidade técnica e o atendimento são ambos excelentes."</p><div class="titem-author">Filipa C.</div><div class="titem-since">Cliente desde 2021 · ⭐ Google</div></div>
+    </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section class="faq-section">
-  <div class="faq-inner">
-    <div class="faq-side fade-up">
-      <p class="sec-tag">Dúvidas frequentes</p>
-      <h2 class="sec-heading">Tudo o que precisa<br>de <em>saber</em></h2>
-      <div class="faq-side-quote">"A melhor decisão começa por uma boa pergunta."</div>
-      <div style="margin-top:2.5rem"><button class="btn-dark" onclick="openModal()">Falar com a equipa</button></div>
+<section class="faq section">
+  <div class="wrap">
+    <div class="faq-head reveal">
+      <span class="eyebrow center">Dúvidas frequentes</span>
+      <h2 class="sec-head">Tudo o que precisa de <em>saber</em></h2>
     </div>
-    <div>
+    <div class="faq-list reveal">
       <div class="faq-item"><div class="faq-q">A depilação a laser é definitiva?<span class="faq-icon">+</span></div><div class="faq-a">Sim. Após o protocolo completo (6 a 8 sessões), a redução do pelo é superior a 90% e permanente. Pode ser necessária uma sessão de manutenção anual para os pelos que entretanto cresceram em fase de repouso.</div></div>
       <div class="faq-item"><div class="faq-q">Dói?<span class="faq-icon">+</span></div><div class="faq-a">O laser Diodo 808nm com crioterapia integrada torna o tratamento muito confortável. A maioria das clientes descreve a sensação como um leve toque quente. Zonas mais sensíveis como a virilha podem ter maior sensibilidade pontual.</div></div>
       <div class="faq-item"><div class="faq-q">Funciona em todos os tipos de pele?<span class="faq-icon">+</span></div><div class="faq-a">Sim. O nosso laser é eficaz nos fotótipos I a VI, incluindo peles mais escuras. Na consulta inicial avaliamos o seu fotótipo e adaptamos os parâmetros para garantir máxima segurança e eficácia.</div></div>
@@ -861,64 +803,86 @@ footer{background:#0E0C0A;padding:4.5rem 3.5rem 2rem;border-top:1px solid rgba(2
       <div class="faq-item"><div class="faq-q">Que cuidados tenho de ter antes e após a sessão?<span class="faq-icon">+</span></div><div class="faq-a">Antes: evitar exposição solar 2 semanas antes e não depilar com cera ou pinça. Após: aplicar creme hidratante suave, evitar exposição solar directa por 48h. A equipa fornece instruções detalhadas antes de cada sessão.</div></div>
       <div class="faq-item"><div class="faq-q">Existe pagamento em prestações?<span class="faq-icon">+</span></div><div class="faq-a">Sim, oferecemos planos de pagamento sem juros para pacotes de 6 e 8 sessões. Os detalhes são apresentados na consulta inicial ou pode contactar-nos para mais informações.</div></div>
     </div>
+    <div class="faq-cta reveal"><button class="btn btn-ink" onclick="openModal()">Falar com a equipa</button></div>
   </div>
 </section>
 
-<!-- BOOKING -->
-<section class="booking-section" id="contacto">
-  <img class="booking-bg" src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1800&auto=format&fit=crop&q=85" alt="">
-  <div class="booking-grain"></div>
-  <div class="booking-inner">
-    <p class="booking-eyebrow">Pronta para começar?</p>
-    <h2 class="booking-h">A sua <em>consulta inicial</em><br>é gratuita.</h2>
-    <p class="booking-sub">Sem compromissos, sem pressões. Venha conhecer a clínica, falar com a nossa equipa e perceber o que a depilação a laser pode fazer por si.</p>
-    <div style="display:flex;gap:.8rem;flex-wrap:wrap">
-      <button class="btn-clay" onclick="openModal()">Marcar consulta gratuita</button>
-      <a href="https://wa.me/351913456789" class="btn-outline-w" target="_blank">WhatsApp</a>
-    </div>
-    <div class="booking-info-strip">
-      <div><div class="bi-label">Morada</div><div class="bi-val">Rua Garrett, 52<br>1200-205 Lisboa</div></div>
-      <div><div class="bi-label">Horário</div><div class="bi-val">Seg–Sex: 9h–20h<br>Sábado: 9h–17h</div></div>
-      <div><div class="bi-label">Contacto</div><div class="bi-val">+351 213 456 789<br>info@luminalaser.pt</div></div>
+<!-- BOOKING CTA -->
+<section class="booking" id="contacto">
+  <div class="wrap">
+    <div class="booking-inner reveal">
+      <img class="booking-bg" src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=1600&auto=format&fit=crop&q=90" alt="">
+      <div class="booking-overlay"></div>
+      <div class="booking-content">
+        <span class="eyebrow">Pronta para começar?</span>
+        <h2 class="booking-h">A sua <em>consulta inicial</em><br>é gratuita.</h2>
+        <p class="booking-sub">Sem compromissos, sem pressões. Venha conhecer a clínica, falar com a nossa equipa e perceber o que a depilação a laser pode fazer por si.</p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="openModal()">Marcar consulta gratuita</button>
+          <a href="https://wa.me/351913456789" class="btn btn-outline-w" target="_blank">WhatsApp</a>
+        </div>
+        <div class="booking-info">
+          <div><div class="bi-l">Morada</div><div class="bi-v">Rua Garrett, 52<br>1200-205 Lisboa</div></div>
+          <div><div class="bi-l">Horário</div><div class="bi-v">Seg–Sex: 9h–20h<br>Sábado: 9h–17h</div></div>
+          <div><div class="bi-l">Contacto</div><div class="bi-v">+351 213 456 789<br>info@luminalaser.pt</div></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- MAP -->
-<div class="contact-split">
-  <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.421853636!2d-9.142938!3d38.711766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1934178a37bf5b%3A0x39b22b5d1a1ab9fd!2sRua%20Garrett%2C%20Lisboa!5e0!3m2!1spt!2spt!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-  <div class="contact-info">
-    <h3 class="contact-title">Como <em style="font-family:'Cormorant',serif;font-style:italic;font-weight:300">chegar</em></h3>
-    <div class="contact-detail"><div class="cd-icon">📍</div><div><div class="cd-label">Morada</div><div class="cd-val">Rua Garrett, 52 — 2.º andar<br>1200-205 Lisboa, Chiado</div></div></div>
-    <div class="contact-detail"><div class="cd-icon">🚇</div><div><div class="cd-label">Metro</div><div class="cd-val">Baixa-Chiado (Linhas Verde e Azul) — 2 min a pé</div></div></div>
-    <div class="contact-detail"><div class="cd-icon">🚌</div><div><div class="cd-label">Autocarro</div><div class="cd-val">Linhas 758 e 790 — paragem Chiado</div></div></div>
-    <div class="contact-detail"><div class="cd-icon">🅿️</div><div><div class="cd-label">Estacionamento</div><div class="cd-val">Parque do Chiado — 3 min a pé</div></div></div>
+<!-- CONTACT / MAP -->
+<section class="contact section">
+  <div class="wrap">
+    <div class="contact-grid reveal">
+      <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.421853636!2d-9.142938!3d38.711766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd1934178a37bf5b%3A0x39b22b5d1a1ab9fd!2sRua%20Garrett%2C%20Lisboa!5e0!3m2!1spt!2spt!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="contact-info">
+        <h3 class="contact-title">Como <em>chegar</em></h3>
+        <div class="cd"><div class="cd-ic">📍</div><div><div class="cd-l">Morada</div><div class="cd-v">Rua Garrett, 52 — 2.º andar<br>1200-205 Lisboa, Chiado</div></div></div>
+        <div class="cd"><div class="cd-ic">🚇</div><div><div class="cd-l">Metro</div><div class="cd-v">Baixa-Chiado (Linhas Verde e Azul) — 2 min a pé</div></div></div>
+        <div class="cd"><div class="cd-ic">🚌</div><div><div class="cd-l">Autocarro</div><div class="cd-v">Linhas 758 e 790 — paragem Chiado</div></div></div>
+        <div class="cd"><div class="cd-ic">🅿️</div><div><div class="cd-l">Estacionamento</div><div class="cd-v">Parque do Chiado — 3 min a pé</div></div></div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- NEWSLETTER -->
 <div class="newsletter">
-  <div><div class="nl-title">Fique a par das <em style="font-family:'Cormorant',serif;font-style:italic;font-weight:300">novidades</em></div><div class="nl-sub">Dicas de cuidado de pele, promoções exclusivas e novidades da clínica.</div></div>
-  <div class="nl-form"><input class="nl-input" type="email" placeholder="O seu e-mail"><button class="nl-btn">Subscrever</button></div>
+  <div class="wrap nl-inner">
+    <div>
+      <div class="nl-title">Fique a par das <em>novidades</em></div>
+      <div class="nl-sub">Dicas de cuidado de pele, promoções exclusivas e novidades da clínica.</div>
+    </div>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="O seu e-mail">
+      <button class="btn btn-ink">Subscrever</button>
+    </div>
+  </div>
 </div>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-top">
-    <div>
-      <div class="footer-brand">Lumina<span>.</span></div>
-      <p class="footer-tagline">Clínica de depilação a laser no Chiado, Lisboa. Tecnologia de ponta, cuidado humano.</p>
-      <div class="footer-social"><a href="#">IG</a><a href="#">FB</a><a href="#">TT</a></div>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Lumina<span>.</span></div>
+        <p class="footer-tagline">Clínica de depilação a laser no Chiado, Lisboa. Tecnologia de ponta, cuidado humano.</p>
+        <div class="footer-social"><a href="#">IG</a><a href="#">FB</a><a href="#">TT</a></div>
+      </div>
+      <div class="fcol"><div class="fcol-title">Clínica</div><ul><li><a href="#sobre">O método</a></li><li><a href="#equipa">A equipa</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div class="fcol"><div class="fcol-title">Tratamentos</div><ul><li><a href="#tratamentos">Depilação rosto</a></li><li><a href="#tratamentos">Depilação corpo</a></li><li><a href="#tratamentos">Corpo completo</a></li><li><a href="#zonas">Preços</a></li></ul></div>
+      <div class="fcol"><div class="fcol-title">Contacto</div><ul><li>Rua Garrett, 52 — 2.º</li><li>1200-205 Lisboa</li><li>Seg–Sex: 9h–20h</li><li><a href="tel:+351213456789">+351 213 456 789</a></li><li><a href="mailto:info@luminalaser.pt">info@luminalaser.pt</a></li></ul></div>
     </div>
-    <div class="fcol"><div class="fcol-title">Clínica</div><ul><li><a href="#sobre">O método</a></li><li><a href="#equipa">A equipa</a></li><li><a href="#avaliacoes">Avaliações</a></li><li><a href="#">Blog</a></li></ul></div>
-    <div class="fcol"><div class="fcol-title">Tratamentos</div><ul><li><a href="#">Depilação rosto</a></li><li><a href="#">Depilação corpo</a></li><li><a href="#">Corpo completo</a></li><li><a href="#zonas">Preços</a></li></ul></div>
-    <div class="fcol"><div class="fcol-title">Contacto</div><ul><li>Rua Garrett, 52 — 2.º</li><li>1200-205 Lisboa</li><li>Seg–Sex: 9h–20h</li><li><a href="tel:+351213456789">+351 213 456 789</a></li><li><a href="mailto:info@luminalaser.pt">info@luminalaser.pt</a></li></ul></div>
+    <div class="footer-bottom">
+      <span>© 2025 Lumina Clínica de Laser, Lda. Todos os direitos reservados.</span>
+      <span><a href="#">Privacidade</a><a href="#">Termos</a></span>
+    </div>
   </div>
-  <div class="footer-bottom"><span>© 2025 Lumina Clínica de Laser, Lda. Todos os direitos reservados.</span><span style="display:flex;gap:1.5rem"><a href="#" class="fcol a">Privacidade</a><a href="#" class="fcol a">Termos</a></span></div>
 </footer>
 
 <!-- FLOAT WA -->
-<a href="https://wa.me/351913456789" class="float-wa" target="_blank">
+<a href="https://wa.me/351913456789" class="float-wa" target="_blank" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.554 4.122 1.528 5.855L.057 23.543a.5.5 0 00.6.6l5.688-1.471A11.947 11.947 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.826 9.826 0 01-5.028-1.383l-.36-.214-3.728.963.992-3.624-.235-.374A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
 </a>
 
@@ -989,66 +953,29 @@ footer{background:#0E0C0A;padding:4.5rem 3.5rem 2rem;border-top:1px solid rgba(2
       <div class="success-title">Marcação confirmada</div>
       <p class="success-sub" id="successMsg">Tudo pronto. Até breve na Lumina.</p>
       <div class="success-actions">
-        <button class="btn-dark" onclick="closeModal()">Fechar</button>
-        <a href="https://wa.me/351913456789" class="btn-ghost" target="_blank" style="text-decoration:none">WhatsApp</a>
+        <button class="btn btn-ink" onclick="closeModal()">Fechar</button>
+        <a href="https://wa.me/351913456789" class="btn btn-outline" target="_blank">WhatsApp</a>
       </div>
     </div>
     <div class="modal-footer" id="mFooter">
-      <button class="btn-back" id="btnBack" onclick="prevStep()" style="visibility:hidden">← Voltar</button>
-      <button class="btn-next" id="btnNext" onclick="nextStep()" disabled>Continuar →</button>
+      <button class="btn btn-outline" id="btnBack" onclick="prevStep()" style="visibility:hidden">← Voltar</button>
+      <button class="btn btn-primary" id="btnNext" onclick="nextStep()" disabled>Continuar →</button>
     </div>
   </div>
 </div>
 
 <script>
-  // ── MARQUEE DINÂMICO ──
-const marqueeTrack = document.querySelector('.marquee-track');
-let scrollTimeout;
-
-if(marqueeTrack) {
-  window.addEventListener('scroll', () => {
-    // Acelera a animação durante o scroll
-    marqueeTrack.style.animationDuration = '10s'; 
-    
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(() => {
-      // Volta à velocidade normal quando pára de fazer scroll
-      marqueeTrack.style.animationDuration = '28s'; 
-    }, 150);
-  });
-}
-  // ── BOTÕES MAGNÉTICOS ──
-document.querySelectorAll('.nav-cta, .btn-clay, .btn-dark').forEach(btn => {
-  btn.addEventListener('mousemove', (e) => {
-    const rect = btn.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) * 0.35;
-    const y = (e.clientY - rect.top - rect.height / 2) * 0.35;
-    btn.style.transform = `translate(${x}px, ${y}px)`;
-  });
-  btn.addEventListener('mouseleave', () => {
-    btn.style.transform = 'translate(0px, 0px)';
-  });
-});
-// ── LOADER ──
-window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('gone'),2000)});
-
-// ── CURSOR ──
-const cur=document.getElementById('cur'),ring=document.getElementById('ring');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
-function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)}animRing();
-document.querySelectorAll('a,button,[onclick]').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'))});
-document.addEventListener('mousedown',()=>document.body.classList.add('clicking'));
-document.addEventListener('mouseup',()=>document.body.classList.remove('clicking'));
-
-// ── NAV scroll ──
+// ── HEADER scroll shadow ──
 window.addEventListener('scroll',()=>{
-  document.getElementById('mainNav').classList.toggle('scrolled',scrollY>60);
+  document.getElementById('mainNav').classList.toggle('scrolled',scrollY>20);
 });
 
-// ── FADE UP ──
-const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+// ── MOBILE MENU ──
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+
+// ── REVEAL on scroll ──
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 // ── FAQ ──
 document.querySelectorAll('.faq-item').forEach(item=>{
@@ -1080,15 +1007,6 @@ document.querySelectorAll('.faq-item').forEach(item=>{
   document.addEventListener('touchend',()=>dragging=false);
   setPos(slider.getBoundingClientRect().left+slider.offsetWidth*0.5);
 });
-
-// ── TESTIMONIALS drag scroll ──
-const ts=document.getElementById('testScroll');
-let isDown=false,startX,scrollLeft;
-ts.addEventListener('mousedown',e=>{isDown=true;startX=e.pageX-ts.offsetLeft;scrollLeft=ts.scrollLeft;ts.style.cursor='grabbing'});
-ts.addEventListener('mouseleave',()=>{isDown=false;ts.style.cursor='grab'});
-ts.addEventListener('mouseup',()=>{isDown=false;ts.style.cursor='grab'});
-ts.addEventListener('mousemove',e=>{if(!isDown)return;e.preventDefault();const x=e.pageX-ts.offsetLeft;ts.scrollLeft=scrollLeft-(x-startX)*1.5});
-function scrollTests(dir){ts.scrollBy({left:dir*360,behavior:'smooth'})}
 
 // ── MODAL DATA ──
 const ZONES=['Rosto','Axilas','Pernas','Virilha','Braços','Corpo Total'];
